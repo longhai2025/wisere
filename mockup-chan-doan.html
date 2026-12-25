@@ -1,0 +1,1643 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chẩn đoán · Chi tiết khách hàng · Wisere</title>
+<style>
+html{font-size:8px}
+@media(min-width:1600px){html{font-size:9px}}
+@media(min-width:1920px){html{font-size:10px}}
+:root{--cyan:#08c4e3;--hover:#00adca;--purple:#6658f3;--canvas:#f0f3f8;--subtle:#f3f5f9;--ink:#272b2f;--heading:#171725;--slate:#2d3742;--muted:#6c778d;--gray:#7d8596;--line:#dfe5ee;--border:#aeb8c7;--red:#f84948;--green:#2ac769;--blue:#2b94f8;--amber:#f6a609;--shadow:0 3px 12px #2439580e;--rail:24rem;--row:clamp(3.45rem,calc((100vh - 54rem) / 16),4.25rem)}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.6rem/1.52 Roboto,sans-serif;color:var(--ink);background:var(--canvas)}
+body,button,input,textarea{font-family:Roboto,sans-serif}
+button,input,textarea{font-size:inherit;color:inherit;line-height:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit;white-space:nowrap}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:3.2rem;line-height:1.25;letter-spacing:-.016em}
+h2{font-size:2.8rem;letter-spacing:-.012em;line-height:1.25;color:#070d14}
+h3{font-size:2.4rem;line-height:1.32;letter-spacing:-.012em;color:var(--slate)}
+h4{font-size:2rem;line-height:1.28;color:var(--slate)}
+small,.small{font-size:1.4rem}
+svg{display:block;flex-shrink:0}
+.ic{width:2.2rem;height:2.2rem;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flex,.btn,.icon,.tab,.tag,.ant-select-item-option,.input__select-md{display:flex;align-items:center;gap:1rem}
+.wrap{flex-wrap:wrap}.push{margin-left:auto}.muted{color:var(--muted)}
+.gap2{gap:2rem}.between{justify-content:space-between}
+.btn,.input__text-md,.input__select-md,.ant-select-item-option{font-size:1.6rem;height:4.8rem;line-height:1.5;border-radius:4px;border:1px solid var(--border);padding:0 1.4rem;background:white}
+.btn{justify-content:center;gap:.9rem;font-weight:500;border-color:#d5dceb;min-width:5rem}
+.btn .ic{width:2.25rem;height:2.25rem}
+.btn:hover,.input__text-md:hover,.input__select-md:hover{border-color:var(--ink)}
+.btn:hover,.icon:hover{color:var(--hover)}
+.btn.light{box-shadow:0 2px 10px #1a27421a;border-color:transparent}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:white}
+.btn.primary:hover{background:var(--hover);border-color:var(--hover)}
+.danger{color:var(--red)}
+.btn.danger:hover{border-color:var(--red);color:var(--red)}
+.btn:disabled{border-color:#ebecf0;background:#ebecf0;color:#979faf}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.input__text-md,.input__select-md{width:100%;min-width:0;font-weight:400}
+.input__text-md:focus,.input__select-md[aria-expanded=true]{border-color:var(--cyan);outline:0;box-shadow:0 0 0 2px #08c4e31a}
+.input__text-md::placeholder{color:var(--border)}
+textarea.input__text-md{min-height:9.6rem;padding:1.1rem 1.4rem;resize:vertical}
+.icon{height:4rem;width:4rem;justify-content:center;color:var(--muted);border-radius:50%}
+.icon:hover{background:var(--subtle)}
+.tag{display:inline-flex;background:#f0eefe;color:var(--purple);border-radius:20px;padding:.45rem 1.1rem;font-size:1.4rem;font-weight:500;line-height:1.4}
+.tag.demo{background:#fff6e1;color:#95610b}
+.link{color:#008ca5;font-weight:500}
+.link:hover{text-decoration:underline}
+.card{background:white;border-radius:.9rem;box-shadow:var(--shadow)}
+/* Chi tiết khách hàng mở toàn màn hình trên danh sách Cá nhân. */
+#profile{display:flex;height:100dvh;flex-direction:column}
+.profile-head{background:white;flex:none}
+.titlebar{position:relative;display:flex;align-items:center;justify-content:center;height:6.4rem;border-bottom:1px solid #d5d9e1}
+.titlebar h2{font-size:2.8rem}
+.titlebar>.icon{position:absolute;right:4.5rem;color:#161a22}
+.titlebar .ic{height:3rem;width:3rem}
+.identity{padding:1rem 3.5rem .35rem 3rem;gap:2rem;min-height:6.8rem}
+.avatar{height:5.3rem;width:5.3rem;color:white;background:var(--cyan);font-size:2.6rem;display:grid;place-items:center;border-radius:50%;flex-shrink:0}
+.customer{gap:1.5rem;white-space:nowrap}
+.customer h4{font-weight:500}
+.customer-code{color:#535c68;display:block;margin-top:.1rem}
+.quick{gap:2rem;margin:0 .5rem 0 1rem}
+.quick .icon{width:4.8rem;height:4.8rem;color:#536380;background:#f0f3f8}
+.quick .icon:hover{color:var(--purple)}
+.metadata{gap:1.3rem}
+.header-field{display:flex;align-items:center;justify-content:space-between;width:25rem;border:1px solid #cfd3da;padding:0 1.5rem;border-radius:3rem;height:4.8rem;color:#aeb8c7}
+.header-field+.header-field{width:26rem;color:#18bad5}
+.header-field .ic{width:1.9rem}
+.totals{gap:2rem;margin-left:auto;text-align:right;color:#535b67;white-space:nowrap}
+.totals b{display:block;line-height:1.35;font-size:2.7rem;color:#25323f;font-weight:500}
+.totals .debt b{color:var(--red)}
+.tabs{display:flex;align-items:center;padding:0 3.9rem .95rem;gap:.35rem;overflow-x:auto;scrollbar-width:thin}
+.tab{font-weight:700;color:var(--gray);padding:0 1.15rem;height:4rem;border-radius:2.5rem;gap:.75rem}
+.tab:hover{background:var(--subtle);color:var(--purple)}
+.tab.active{background:var(--purple);color:white}
+.tab .ic{width:2.25rem;height:2.25rem;stroke-width:2}
+#content{flex:1;overflow:auto;min-height:0;padding:0 3.5rem 2.8rem}
+.tools{min-height:9.3rem;gap:1.5rem;padding:1.8rem 0;flex-wrap:wrap}
+.tools h2{margin-right:.4rem}
+.tools .actions{gap:1.4rem}
+.seg{display:flex;gap:3px;border-radius:.65rem;background:#e8ecf3;padding:3px}
+.seg button{height:3.6rem;padding:0 1.65rem;color:#667388;font-weight:500;border-radius:4px}
+.seg button:hover{color:var(--purple)}
+.seg button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #22335619;color:var(--purple)}
+.ws-select{position:relative;min-width:0}
+.input__select-md{justify-content:space-between;gap:1rem}
+.input__select-md>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+.input__select-md .ic{color:#6c778d;width:2rem}
+.menu{position:absolute;left:0;top:calc(100% + 4px);min-width:100%;max-height:31rem;overflow-y:auto;z-index:9;padding:.5rem 0;background:white;border-radius:5px;box-shadow:0 4px 18px #19273b30}
+.ant-select-item-option{border:none;border-radius:0;justify-content:space-between;width:100%;text-align:left;white-space:nowrap}
+.ant-select-item-option:hover{background:#f5f5f5}
+.ant-select-item-option[aria-selected=true]{background:#f3f5f9;font-weight:600}
+.ant-select-item-option .ic{color:var(--cyan)}
+#episode{width:29rem}
+#episode .input__select-md{border-color:transparent;box-shadow:var(--shadow)}
+#episode .menu{right:0;left:auto}
+/* Sơ đồ, hai hình chiếu và bốn bảng thông tin dùng chung mã răng FDI. */
+.chart-card{padding:2.15rem 3.1rem 0}
+.chart-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.58fr) minmax(0,1fr);align-items:stretch;gap:2rem;margin:0 auto;max-width:191rem}
+.side-stack{display:grid;grid-template-rows:auto 1fr auto}
+.quad{border:1px solid var(--line);border-radius:.9rem;overflow:hidden;align-self:start;background:white}
+.quad-title{background:#f4f6fb;display:flex;align-items:center;gap:1rem;font-size:1.65rem;color:#364258;padding:0 1.6rem;height:4.5rem;font-weight:600;border-bottom:1px solid var(--line)}
+.quad-title .ic{color:#7e8ba3}
+.quad-title .quad-id{margin-left:auto;font-weight:400;font-size:1.4rem;color:var(--muted)}
+.trow{width:100%;display:grid;align-items:center;grid-template-columns:6rem minmax(0,1fr) auto;min-height:var(--row);line-height:1.25;position:relative;transition:background .12s}
+.trow+.trow{border-top:1px solid #eef1f6}
+.trow b{font-size:1.7rem;font-weight:600;color:#46536b;display:grid;place-items:center;align-self:stretch;border-right:1px solid #edf0f5}
+.summary{display:flex;align-items:center;gap:.85rem;padding:0 1.45rem;min-width:0;color:#7d889a}
+.summary .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.summary .flag{display:block;width:.95rem;height:.95rem;border-radius:50%;background:var(--tone);flex:none}
+.trow.special .summary{font-weight:500;color:color-mix(in srgb,var(--tone) 86%,#19233b)}.txt>span{color:color-mix(in srgb,var(--tone) 86%,#19233b)}
+.trow .more{max-width:9rem;overflow:hidden;color:var(--muted);font-size:1.4rem;display:flex;align-items:center;gap:.7rem;margin-right:1.35rem}
+.trow .more .ic{width:1.65rem;height:1.65rem}
+.trow .more:empty{display:none}.legend span{white-space:nowrap}
+.trow.hot,.trow:hover,.trow:focus-visible{background:#e6faff;box-shadow:inset 3px 0 var(--cyan);outline:0}
+.trow.hot b,.trow:hover b,.trow:focus-visible b{color:#009dba}
+.mini-teeth{display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;border-top:1px solid var(--line)}
+.mini-teeth:before{content:'Răng sữa';color:var(--muted);font-size:1.4rem}
+.mini-teeth button{flex:1;text-align:center;border-radius:.4rem;background:#f3f5f9;font-weight:500;padding:.5rem}
+.mini-teeth button.hot{background:#cdf7fd}
+.mini-teeth button.marked{color:#d32b38}
+.side-label{height:100%;min-height:5.9rem;display:flex;gap:1.5rem;align-items:center;justify-content:center;font-size:1.6rem;color:var(--muted);font-weight:500}
+.side-label:before,.side-label:after{content:"";height:1px;background:var(--line);flex:1}
+.side-label .ic{width:1.8rem;height:1.8rem}
+.drawing{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+.drawing>svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.tooth{cursor:pointer;outline:none}
+.tooth .halo{opacity:0;fill:#bceffa;stroke:#08b9d6;stroke-width:1.4}
+.tooth.hot .halo,.tooth:hover .halo,.tooth:focus-visible .halo{opacity:1}
+.fdi{font:500 14.2px Roboto,sans-serif;fill:#56647b;text-anchor:middle;dominant-baseline:central;pointer-events:all}
+.hot .fdi,.tooth:hover .fdi,.tooth:focus-visible .fdi{fill:#009cb7;font-weight:700}
+.jaw-label{font:600 16px Roboto,sans-serif;fill:#596781;letter-spacing:.7px;text-anchor:middle}
+.chart-foot{border-top:1px solid #e8edf4;margin-top:1.7rem;padding:1.55rem 0;display:flex;align-items:center;gap:1.6rem;justify-content:space-between;flex-wrap:wrap}
+.legend{display:flex;align-items:center;gap:1rem 2.4rem;color:#485569;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:.9rem}
+.swatch{height:1.45rem;width:1.45rem;background:var(--tone);border-radius:3px;display:inline-block;flex-shrink:0}
+.legend .ic{height:2.2rem;width:2.2rem}
+#hint{font-size:1.5rem;color:var(--muted)}
+#tip{position:fixed;z-index:30;pointer-events:none;max-width:38rem;color:white;background:#263346;box-shadow:0 3px 12px #15273b26;padding:1.1rem 1.5rem;border-radius:6px;line-height:1.65;font-size:1.5rem}
+#tip strong{display:block;font-size:1.65rem}
+#toast{position:fixed;left:50%;transform:translateX(-50%);max-width:94vw;top:2rem;box-shadow:0 4px 26px #21395d2e;z-index:50;padding:1.4rem 2.2rem;background:white;border-radius:.8rem;color:var(--ink)}
+#toast .ic{color:#18b663}
+
+/* Lịch sử chẩn đoán và biểu mẫu */
+.history{margin-top:2rem;padding:2.5rem 3rem}
+.history .cell-head{padding-bottom:2.1rem;flex-wrap:wrap;gap:1.6rem}
+.history .ws-select{width:21rem}
+.history .find{width:31rem}
+.find{position:relative}
+.find .ic{position:absolute;top:1.35rem;left:1.3rem;color:#697990}
+.find input{padding-left:4.5rem}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-size:1.6rem;width:100%;text-align:left}
+th,td{padding:1.45rem 1rem;vertical-align:middle;border-bottom:1px solid #e6eaf1;max-width:32rem;overflow-wrap:anywhere}
+th{background:#edf2fa;color:#536380;font-weight:500;white-space:nowrap}
+th:first-child{border-radius:.7rem 0 0 0}th:last-child{border-radius:0 .7rem 0 0}
+tr:hover td{background:#f8f7ff}
+.scope{background:var(--subtle);border:1px solid #e6ebf4;color:#54647c;font-size:1.5rem;padding:.7rem 1.25rem;border-radius:2rem}
+.scope.picked{background:var(--purple);color:white}
+.catalog-line{width:100%;display:grid;grid-template-columns:6.7rem minmax(0,1fr) auto 2rem;align-items:center;gap:1rem;padding:1.55rem .6rem;border-bottom:1px solid var(--line);white-space:normal}
+.catalog-line small,.catalog-line .ic{color:var(--muted)}
+.catalog-line:is(:hover,:focus-visible){background:#f8f7ff}
+.catalog-line b{color:#4a5d7b}
+.cell-actions{display:flex;justify-content:flex-end;gap:.25rem}
+.cell-actions .icon{width:3.5rem;height:3.5rem}
+.status{color:#167548;background:#e6faf0}
+.empty{text-align:center;color:var(--muted);padding:5rem 1.5rem}
+.empty .ic{width:6rem;height:6rem;margin:0 auto 1rem}
+#veil{position:fixed;inset:0;z-index:20;background:#18243a48;display:flex;justify-content:flex-end}
+.drawer{width:min(100%,60rem);height:100%;background:white;display:flex;flex-direction:column;box-shadow:-3px 0 25px #19274615;animation:slide .15s ease-out}
+.drawer.wide{width:min(100%,78rem)}
+@keyframes slide{from{transform:translateX(22px);opacity:.75}}
+.drawer-head{border-bottom:1px solid var(--line);padding:1.6rem 2.6rem;min-height:7rem;display:flex;align-items:center;gap:1.5rem}
+.drawer-head h3{font-size:16px;font-weight:500;line-height:22px;flex:1;color:rgba(0,0,0,.85)}
+.drawer-main{padding:2.6rem;overflow:auto;flex:1}
+.drawer-foot{border-top:1px solid var(--line);padding:1.75rem 2.6rem;display:flex;gap:1.4rem;justify-content:flex-end}
+.drawer-foot .btn{min-width:12rem}
+.record{border:1px solid var(--line);border-radius:1rem;overflow:hidden;margin:1.8rem 0 0}
+.record>div{padding:1.6rem 1.9rem}
+.record>div+div{border-top:1px solid #edf1f6}
+.record .pair{display:grid;grid-template-columns:15rem 1fr;gap:1.1rem;overflow-wrap:anywhere}
+.record h4{font-size:1.85rem;margin-bottom:.5rem}
+.record .tag{flex-shrink:0}
+.focus-tooth{padding:2rem;border-radius:1rem;display:flex;align-items:center;gap:2rem;background:var(--subtle);margin-bottom:2.5rem}
+.focus-tooth svg{width:15rem;height:11rem}
+.focus-tooth h3{margin-bottom:.4rem}
+.record small{color:var(--muted)}
+.field{margin-bottom:2rem;display:block;position:relative;min-width:0}
+.field>.label,.field>label{font-size:14px;display:block;line-height:1.55;margin-bottom:.8rem;font-weight:500;color:#444c53}
+.field .req{color:var(--red)}
+.field .help{margin-top:.6rem;font-size:1.45rem;color:var(--muted)}
+.field.invalid .input__text-md,.field.invalid .input__select-md,.field.invalid .tooth-grid,.field.invalid .zone-panel{border-color:#ff4d4f;background:#fff8f8}
+.error{color:#e13c3c;font-size:1.45rem;margin-top:.45rem}
+#picker-list{max-height:28rem;top:100%;width:100%;padding:.5rem}
+#picker-list .ant-select-item-option{white-space:normal;gap:1.3rem;justify-content:flex-start}
+#picker-list .ant-select-item-option b{min-width:5.6rem;color:#526686}
+#picker-list .ant-select-item-option small{margin-left:auto;white-space:nowrap;color:var(--muted)}
+.tooth-grid{border:1px solid var(--line);border-radius:.7rem;padding:1rem;background:#f7f9fc;overflow:auto}
+.numbers{display:flex;gap:.5rem;justify-content:center;margin:.5rem auto;min-width:max-content}
+.numbers button{height:3.8rem;min-width:3.55rem;flex:1;max-width:4.2rem;background:white;border:1px solid #d7deea;border-radius:.5rem;text-align:center;font-weight:500}
+.numbers button.center{margin-right:1.1rem}.record .pair span{overflow-wrap:anywhere}
+.numbers button:hover,.area-chips button:hover{border-color:var(--cyan)}
+.numbers button[aria-pressed=true]{color:white;background:var(--purple);border-color:var(--purple)}
+.zone-panel{border:1px solid var(--line);border-radius:.8rem;padding:1.6rem}
+.zone-tabs{display:flex;gap:.5rem;overflow:auto;padding-bottom:1rem}
+.zone-tabs button{padding:.5rem 1rem;border-radius:.5rem;font-size:1.5rem;color:#536380}
+.zone-tabs button[aria-pressed=true]{color:var(--purple);background:#efedff;font-weight:600}
+.zone-control{display:flex;align-items:center;gap:2rem}
+.zone-control svg{width:15rem;height:15rem}
+.zone-button{cursor:pointer;outline:none}
+.zone-button path{fill:white;stroke:#95a5bb;stroke-width:1.2}
+.zone-button:is(:hover,:focus-visible) path{fill:#e2f9ff;stroke:var(--cyan)}
+.zone-button text{text-anchor:middle;dominant-baseline:central;font-size:12px;font-weight:500;fill:#42546d}
+.zone-button[aria-pressed=true] path{fill:#f84948;stroke:#e63938}
+.zone-button[aria-pressed=true] text{fill:white}
+.area-chips{display:flex;gap:.75rem;flex-wrap:wrap;flex:1}
+.area-chips button{display:flex;gap:.8rem;align-items:center;padding:.6rem 1rem;background:white;border:1px solid #d2dce9;border-radius:.5rem;font-size:1.5rem}
+.area-chips button[aria-pressed=true]{color:#cf3434;background:#fff3f2;border-color:#f84948}
+.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+#shell{min-height:100vh;padding-left:var(--rail)}
+#shell.fold{--rail:6.4rem}
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;background:white;z-index:3;box-shadow:1px 0 0 #e6ecf4}
+.brand{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--cyan);font-size:2.8rem;gap:2rem;letter-spacing:.06em;height:8rem}
+.rail-item{display:flex;align-items:center;position:relative;height:6.4rem;justify-content:space-between;padding:0 3rem;color:var(--gray);font-size:1.8rem}
+.rail-item:last-child{margin-top:auto}
+.rail-item.active{color:var(--cyan);font-weight:700}
+.rail-item i{display:grid;place-items:center}
+.rail-item .ic{width:2.6rem;height:2.6rem}
+.rail-item.active i{background:var(--cyan);color:white;width:40px;height:40px;border-radius:50%;position:absolute;right:-16px}
+.fold .rail span{display:none}.fold .rail-item{justify-content:center;padding:0}
+.shell-head{height:6.4rem;background:white;color:#171725;padding:0 3.5rem;border-bottom:1px solid #f3f5f9}
+.shell-tabs{height:5.5rem;overflow:auto;padding:0 3.5rem;background:white}
+.shell-main{padding:3.5rem}
+.shell-row{padding:2.4rem 3rem;margin-top:2.4rem;width:100%}
+.shell-row:hover{background:#f8f7ff}
+.shell-row .avatar,.shell-head .avatar{width:4rem;height:4rem;font-size:2rem}
+@media(min-width:1600px){.chart-layout{max-width:197rem}}
+@media(max-height:820px) and (min-width:1050px){
+:root{--row:3.5rem}.tools{min-height:8rem;padding:1.35rem 0}.chart-card{padding-top:1.9rem}.chart-foot{margin-top:1.65rem;padding:1.45rem 0}.side-label{min-height:5.6rem}}
+@media(max-width:1280px){.chart-layout{gap:1.3rem;grid-template-columns:minmax(0,1fr) minmax(0,1.72fr) minmax(0,1fr)}.chart-card{padding-inline:2.1rem}.trow{grid-template-columns:5rem minmax(0,1fr) auto}.tabs{padding-inline:2.4rem}.tab{padding:0 .85rem}.tools,.tools .actions{gap:1rem}.summary{padding:0 1rem}.quick{gap:1rem}.header-field{width:21rem}}
+@media(max-width:1110px){.metadata{display:none}.legend{gap:1.5rem}#content{padding-inline:2rem}.quad-title .quad-id{display:none}.tools h2{font-size:2.45rem}.summary{font-size:1.5rem}.history{padding-inline:1.6rem}.chart-layout{gap:1rem}.chart-foot{justify-content:center}.tools .actions{margin-left:auto}.quad-title{padding-inline:1rem}}
+@media(max-width:960px){.chart-layout{grid-template-columns:1fr 1fr;gap:2rem}.drawing{grid-row:1;grid-column:span 2;height:min(74vw,62rem)}.side-label{min-height:4.5rem}.identity{padding-inline:2rem}.tabs{padding-inline:1.25rem}.tools .actions{flex-wrap:wrap}.tools .push{margin-left:0}.chart-card{padding:2rem}.titlebar>.icon{right:1rem}.tooth-grid .numbers{min-width:0}.numbers{gap:2px}.numbers button{font-size:1.4rem;min-width:0}.numbers button.center{margin-right:.5rem}}
+@media(max-width:700px){.quick,.totals,.quad-title .ic{display:none}.tools .actions{width:100%}.tools h2{font-size:2.4rem}.tools .btn{padding-inline:1rem}.chart-card{padding:1.4rem}.titlebar h2{font-size:2.4rem}.tools .seg button{padding-inline:1.15rem}.chart-layout{gap:1rem}.drawing{height:min(103vw,60rem)}.trow{grid-template-columns:3.7rem minmax(0,1fr);padding:.5rem 0}.trow .summary .txt{white-space:normal;overflow-wrap:anywhere}.trow .more{grid-column:2;margin-left:1rem}.summary{gap:.5rem}.summary .flag{display:none}.quad-title{font-size:1.45rem}.side-label{font-size:1.4rem;gap:.4rem}.side-label .ic{display:none}#content{padding-inline:1rem}.history .find{width:100%}.history .push{margin-left:0}.history table{min-width:110rem}.drawer-main{padding:1.8rem}.numbers{display:grid;grid-template-columns:repeat(8,1fr);gap:.4rem}.numbers button{max-width:100%}.numbers button.center{margin-right:0}.zone-control{flex-direction:column}.inline-fields{display:block}.shell-main{padding:2rem}#shell{--rail:6.4rem}.rail span{display:none}.rail-item{justify-content:center;padding:0}}
+/* Nhập chẩn đoán tại răng đang xem trong ngăn chi tiết. */
+.tooth-editor{padding-bottom:2rem;margin-bottom:2.25rem;border-bottom:1px solid var(--line)}
+.tooth-editor h4{margin-bottom:1.5rem}
+.tooth-editor .field{margin-bottom:1.6rem}
+.tooth-editor #dxfield{margin-bottom:1rem}
+.tooth-editor .label{display:block;font-size:14px;font-weight:500;color:#444c53}
+.tooth-editor .find .ic{pointer-events:none}
+.quick-disease{gap:.8rem;margin-bottom:2rem}
+.quick-disease .scope{color:#4e5f76;background:var(--subtle);padding:.55rem 1.2rem;min-height:3.6rem}
+.quick-disease .scope:hover{border-color:var(--cyan);color:#00839d;background:#f3fcfe}
+.quick-disease .scope[aria-pressed=true]{border-color:#dcd7ff;color:#5749d9;background:#f0eefe;font-weight:500}
+.tooth-editor .zone-panel{margin-top:.9rem;padding:1.35rem}
+.tooth-editor .zone-control{gap:1.5rem;flex-direction:row}
+.tooth-editor .zone-control svg{width:14.2rem;height:14.2rem}
+.tooth-editor .area-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.tooth-editor .area-chips button{font-size:1.4rem;min-height:3.6rem;padding:.55rem .8rem;gap:.7rem;white-space:normal;line-height:1.25}
+.tooth-editor .area-chips b{min-width:1.8rem;text-align:center}
+.tooth-editor .area-chips button:hover{background:#f3fcfe}
+.tooth-editor .area-chips button[aria-pressed=true]{background:#fff3f2}
+#detail-tooth [data-zone]{cursor:pointer}
+.whole-target{color:#087d92;font-weight:500;padding:1.1rem 1.4rem;border-radius:.6rem;background:#eefbfe;margin-bottom:1.8rem}
+.whole-target .ic:last-child{margin-left:auto}
+.additional summary{display:inline-flex;align-items:center;gap:.7rem;cursor:pointer;color:#536380;font-weight:500;list-style:none}
+.additional summary::-webkit-details-marker{display:none}
+.additional summary .ic{width:1.85rem;height:1.85rem}
+.additional[open] summary .ic{transform:rotate(180deg)}
+.additional summary:hover{color:var(--hover)}
+.additional .inline-fields{margin-top:1.4rem}
+.additional .field{margin:0}
+.drawer-main:has(.tooth-editor)>.empty{padding:2.8rem 1.5rem}
+@media(max-width:440px){
+ .tooth-editor .zone-control{flex-direction:column}
+ .tooth-editor .area-chips{width:100%}
+ .tooth-editor .quick-disease{gap:.55rem}
+ .quick-disease .scope{padding-inline:.85rem;font-size:1.4rem}
+ .drawer-foot{padding-inline:1.8rem;gap:1rem}
+ .drawer-foot .btn{padding-inline:1rem}
+ .record .pair{grid-template-columns:11rem minmax(0,1fr)}
+ .additional .field+.field{margin-top:1.6rem}
+}
+.tooth-editor>.flex:first-child{margin-bottom:1.4rem;flex-wrap:wrap}
+.tooth-editor .flex h4{margin:0}
+.quick-disease{margin-bottom:1.65rem;gap:.65rem}
+.quick-disease .scope{font-size:1.4rem;padding-inline:1.1rem}
+.tooth-editor .batch-caption{margin-bottom:1rem}
+#batch-rows{position:relative;max-height:22rem;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.batch-row{display:flex;align-items:center;border-radius:.65rem;border:1px solid var(--line);color:#37445b}
+.batch-row+.batch-row{margin-top:.75rem}
+.batch-row:hover{border-color:var(--cyan)}
+.batch-row.selected{background:#f5f4ff;border-color:#a9a2fe;box-shadow:inset 3px 0 var(--purple)}
+.batch-select{flex:1;min-width:0;display:flex;align-items:center;gap:1.2rem;min-height:4.8rem;padding:.8rem .25rem .8rem 1.4rem;line-height:1.35}
+.batch-select:focus-visible,.batch-row .icon:focus-visible{outline-offset:-2px}
+.batch-code{color:#60718a;font-size:1.4rem;min-width:5.2rem}
+.batch-select strong{font-weight:500;white-space:normal;overflow-wrap:anywhere}
+.selected .batch-code,.selected .batch-select strong{color:#5548d1}
+.batch-area{color:#237586;background:#e9f8fc;font-size:1.4rem;font-weight:500;padding:.3rem .85rem;border-radius:.5rem;margin-left:auto}
+.batch-area.incomplete{background:#fff3dd;color:#975c06}
+.batch-row .icon{width:3.8rem;height:3.8rem;margin-right:.35rem}
+.batch-row .icon:hover{color:var(--red);background:#fff1f1}
+.batch-row .icon .ic{width:1.8rem;height:1.8rem}
+#batch-current{margin-top:1.8rem}
+#batch-current .whole-target span{flex:1}
+#batch-warning{margin-right:auto;color:#935700;white-space:normal;font-size:1.4rem;line-height:1.4;text-align:left}
+#batch-warning:hover{text-decoration:underline}
+.drawer-foot:has(#batch-warning){align-items:center;flex-wrap:wrap}
+@media(max-width:480px){
+ #batch-warning{width:100%}
+ .drawer-foot:has(#batch-warning) .btn{min-width:0;padding:0 .8rem}
+ .batch-select{gap:.7rem;padding-left:.9rem;flex-wrap:wrap}
+ .batch-select strong{flex:1;min-width:11rem}
+ .batch-code{min-width:4.5rem}
+ .batch-area{font-size:1.35rem}
+ .tooth-editor .batch-caption{flex-wrap:wrap}
+}
+/* Các răng đang chọn khi nhập một bệnh cho nhiều răng */
+.dx-workspace{display:grid;grid-template-columns:minmax(0,1fr) 34rem;gap:2rem;align-items:stretch}
+.dx-workspace .chart-card{min-width:0;padding-inline:2.1rem}
+.dx-workspace .chart-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.95fr) minmax(0,1fr);gap:1.5rem}
+.dx-workspace .trow{grid-template-columns:4.7rem minmax(0,1fr) auto}
+.dx-workspace .summary{padding:0 1.1rem}
+.dx-workspace .summary .txt:has(>span){font-size:1.4rem}
+.dx-workspace .trow:focus-visible{outline:1px solid var(--cyan);outline-offset:-2px}
+.dx-workspace .quad-title{padding:0 1.25rem;gap:.8rem}
+.dx-workspace .side-stack{min-width:0}
+.dx-workspace .legend{gap:1.5rem}
+.dx-workspace .chart-foot{min-height:5.6rem}
+.dx-workspace .chart-foot:has(#point-hint){display:grid;grid-template-columns:auto minmax(0,1fr)}
+#point-hint{text-align:right}
+@media(max-width:1100px){.dx-workspace .chart-foot:has(#point-hint){display:flex}#point-hint{min-height:2.4rem;text-align:center}}
+.diagnoses{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:sticky;top:1rem;align-self:start;max-height:calc(100dvh - 29.5rem);height:calc(16 * var(--row) + 25rem)}
+.dx-head{display:grid;gap:1.4rem;padding:2rem;border-bottom:1px solid var(--line)}
+.dx-head p{line-height:1.48;font-size:1.55rem}
+.draft-body{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d0d7e3 transparent;overscroll-behavior:contain;position:relative;flex:1}
+.picking{position:sticky;top:0;z-index:5;background:var(--canvas)}
+.picking+.dx-workspace .diagnoses{top:9.3rem}
+.picking .views{margin-left:1rem}.picking .primary{min-width:16rem}
+.draft-panel{height:calc(100dvh - 30rem);max-height:calc(16 * var(--row) + 25rem);min-height:44rem}
+.draft-panel .dx-head{gap:1rem}
+.draft-body,.draft-note{padding:1.8rem 2rem}
+.draft-note{border-top:1px solid var(--line);display:grid;gap:.75rem}
+.draft-note label{font-weight:500}
+.draft-body b{font-weight:600}
+.draft-body .link{font-size:1.4rem}
+#focus-zones,.jaw-pick{padding-bottom:1.75rem;margin-bottom:1.75rem;border-bottom:1px solid #e7edf4}
+.zone-keys{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.1rem}
+.zone-keys button{font-size:1.45rem;display:flex;align-items:center;line-height:1.22;gap:.55rem;padding:.55rem .7rem;min-height:3.9rem;white-space:normal;border:1px solid var(--line);border-radius:5px}
+.zone-keys b{color:#536582;min-width:1.8rem}
+.zone-keys button:disabled{color:#536582;background:#f7f9fc;border-color:transparent}
+.zone-keys button:hover:enabled{border-color:var(--cyan)}
+.zone-keys button[aria-pressed=true]{background:#fff0f0;color:#c53136;border-color:var(--red)}
+.zone-keys button[aria-pressed=true] b{color:inherit}
+#picked{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.2rem}
+.picked-entry{border-radius:5px;background:#f0eefe;color:#5247cb;display:inline-flex;align-items:center;max-width:100%;border:1px solid transparent}
+.picked-entry.now{border-color:var(--purple)}
+.picked-entry button:first-child{padding:.6rem 0 .6rem 1rem;white-space:normal}
+.picked-entry .icon{width:3.25rem;height:3.25rem;color:inherit}
+.picked-entry .icon .ic{height:1.7rem;width:1.7rem}
+.picked-entry .icon:hover{color:var(--red);background:transparent}
+.jaw-pick{gap:.6rem}.jaw-pick .btn-sm{flex:1;padding:0 .8rem;font-size:1.4rem;height:3.6rem;border-color:var(--border)}
+/* Trạng thái đã ghi nhận, đang trỏ và đang chọn được vẽ riêng. */
+.tooth.in-draft .halo{opacity:1;fill:#e9e6ff;stroke:var(--purple);stroke-width:2}
+.tooth.in-draft .fdi{font-weight:700;fill:#5344e4}
+.trow.in-draft,.mini-teeth button.in-draft{background:#f1efff;box-shadow:inset 3px 0 var(--purple)}
+.trow.in-draft b{color:var(--purple)}
+.trow.in-draft .more{display:none}
+.trow .pending{color:#5647dd;font-size:1.45rem;line-height:1.35;font-weight:600;padding-right:1rem}
+.trow.current-tooth{box-shadow:inset 3px 0 var(--cyan)}
+.face,.pad path{stroke:#8193ac;stroke-linejoin:round;fill:#fff;stroke-width:1.1}
+.face.prior,.prior.pad path{fill:#cfd9e8}
+.side-face{fill:transparent;stroke:transparent;stroke-width:1.2}
+.side-face.band{fill:#eaf0f7;stroke:#acb9cc}
+.side-face.prior{fill:#a2b1c666}
+.pad text,.root-label{font-size:21px;font-weight:500;fill:#435570;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pad path{stroke-width:2.1}
+.root-label{font-size:11.5px;font-weight:700;paint-order:stroke;stroke:white;stroke-width:2.5px}
+.face:hover,.pad:hover path,.side-face:hover{fill:#aaeffb;stroke:#00afcf}
+.face[aria-pressed=true],.pad[aria-pressed=true] path,.side-face[aria-pressed=true]{fill:var(--red);stroke:#d13234}
+.side-face[aria-pressed=true]{fill-opacity:.78}
+.pad[aria-pressed=true] text{fill:#fff}
+.chart-card.flat-card{display:flex;flex-direction:column;padding:0 2.4rem;min-height:58rem}
+.flat-scroll{width:100%;overflow:auto;flex:1;display:flex;align-items:center}
+.flat-body{width:100%;min-width:85rem;margin:auto;padding-top:1rem}
+.flat-body.baby{max-width:80rem;min-width:55rem}
+.flat-row{width:100%;height:auto;max-height:26.5rem;margin:1rem auto}
+.flat-row .fdi{font-size:14px;font-weight:600}
+.flat-row .halo{stroke-width:1.4}
+.jaw-strip,.sides{display:flex;align-items:center;justify-content:center;font-weight:500;gap:1.6rem;color:#66758a}
+.jaw-strip{font-size:1.8rem;color:#41536d;padding:1.2rem 0}
+.jaw-strip:before,.jaw-strip:after,.sides span{content:"";height:1px;background:var(--line);flex:1}
+.sides{gap:1rem;margin:1.75rem auto}
+.flat-card .chart-foot{margin-top:1rem}
+@media(max-width:1280px){
+ .dx-workspace{grid-template-columns:minmax(0,1fr) 31rem;gap:1.5rem}
+ .dx-workspace .chart-layout{gap:1rem;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr)}
+ .dx-workspace .quad-id{display:none}.dx-workspace .chart-card{padding-inline:1.5rem}
+ .dx-head,.draft-body,.draft-note{padding-inline:1.5rem}
+ .dx-workspace .side-label{gap:.5rem}
+}
+@media(max-width:1100px){
+ .dx-workspace .chart-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.85rem}
+ .dx-workspace .drawing{grid-row:1;grid-column:span 2;height:min(65vw,66rem)}
+ .picking .views{margin-left:0}.picking .seg button{padding-inline:1rem}
+}
+@media(max-width:870px){
+ .picking h2,.picking>.tag{display:none}
+ .dx-workspace{grid-template-columns:minmax(0,1fr) 29rem}
+ .dx-workspace .drawing{height:58vw}
+ .dx-workspace .quad-title .ic{display:none}
+ .dx-workspace .side-label{font-size:1.4rem}
+ .dx-workspace .trow{grid-template-columns:3.7rem minmax(0,1fr) auto}
+ .zone-keys button{font-size:1.35rem;padding-inline:.5rem}
+}
+@media(max-width:700px){
+ .dx-workspace{display:flex;flex-direction:column}
+ .dx-workspace .drawing{height:100vw}
+ .dx-workspace .trow{grid-template-columns:3.7rem minmax(0,1fr)}
+ .dx-workspace .trow .pending{grid-column:2;padding-left:1rem}
+ .diagnoses,.draft-panel{position:static;width:100%;max-height:none;min-height:0;height:auto}
+ .draft-panel .dx-head{padding:1.25rem 1.5rem}.draft-panel h4{font-size:1.8rem}
+ .draft-panel .dx-head p{display:none}.draft-body,.draft-note{padding:1rem 1.5rem}
+ .zone-keys{grid-template-columns:repeat(4,1fr)}
+ .zone-keys button{gap:.4rem;min-height:4.4rem}
+ #focus-zones,.jaw-pick{padding-bottom:1rem;margin-bottom:1rem}
+ #picked{max-height:10rem;overflow:auto}
+ .picking .actions{width:auto;flex:1;justify-content:flex-end}
+ .picking .primary{min-width:0}.picking .btn .ic{display:none}
+ .picking .seg:first-of-type{width:100%}.picking .seg:first-of-type button{flex:auto;text-align:center}
+ .picking .seg.views button{padding:0 .8rem}
+ .picking .btn{padding-inline:.9rem}
+ .zone-keys b{min-width:0}
+ .picking .actions{gap:.5rem}
+ .picking .views{margin-left:0}
+ .dx-workspace .chart-foot{font-size:1.4rem;gap:.5rem}
+ .dx-workspace .legend{justify-content:center}
+ .draft-note{display:flex;align-items:center}.draft-note label{white-space:nowrap}
+ .flat-body{min-width:88rem}.chart-card.flat-card{min-height:42rem}
+}
+/* Khung hồ sơ chiếm phần trên. Sơ đồ dùng đúng phần còn lại của tab. */
+.other-findings{margin-top:2rem;padding:1.8rem 2.4rem}
+@media screen {
+ #content.chart-page{padding-bottom:1.2rem}
+ .chart-stage>.tools{min-height:0;padding:clamp(.8rem,1.35dvh,1.8rem) 0}
+ .chart-stage .chart-card{min-width:0}
+ .chart-stage .side-stack{min-width:0}
+ .chart-stage .chart-foot{padding:1rem 0;margin-top:1rem;min-height:0;gap:1rem}
+ .chart-stage .summary .txt:has(>span){font-size:1.45rem}
+ .chart-stage .mini-teeth{gap:.6rem}
+ .chart-stage .mini-teeth button{min-width:0;padding:.25rem 0}
+ .chart-stage .mini-teeth:before{white-space:nowrap}
+}
+@media screen and (min-width:800px) {
+ .chart-stage{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+ .chart-stage .chart-card{min-height:0;display:flex;flex-direction:column;padding-top:clamp(.8rem,1.45dvh,2rem)}
+ .chart-stage .chart-layout{
+  flex:1;min-height:0;width:100%;container-type:size;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.52fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);gap:clamp(1rem,1.3vw,2.5rem)
+ }
+ .chart-stage .drawing{grid-area:1/2;height:auto;min-height:0;align-self:stretch}
+ .chart-stage .drawing>svg{overflow:hidden}
+ .chart-stage .side-stack{min-height:0;grid-template-rows:minmax(0,1fr) clamp(2.8rem,7.6cqh,5.6rem) minmax(0,1fr)}
+ .chart-stage .side-label{min-height:0;font-size:min(1.6rem,3.4cqh)}
+ .chart-stage .quad{display:flex;flex-direction:column;align-self:stretch;min-height:0}
+ .chart-stage .quad-title{flex:none;height:min(4.6rem,6.9cqh);font-size:min(1.65rem,3.5cqh)}
+ .chart-stage .trow{flex:1 1 0;min-height:0;line-height:1.15;font-size:min(1.6rem,3.4cqh)}
+ .chart-stage .trow b{font-size:min(1.7rem,3.6cqh)}
+ .chart-stage .trow .summary{min-height:0;font-size:inherit}
+ .chart-stage .trow .more,.chart-stage .trow .txt:has(>span){font-size:min(1.45rem,3.3cqh)}
+ .chart-stage .mini-teeth{flex:none;padding:0 1rem;height:min(4.5rem,6.2cqh);font-size:min(1.6rem,3.35cqh)}
+ .chart-stage .mini-teeth button{line-height:1.15}
+ .chart-stage .chart-foot{flex:none}
+ .chart-stage .legend{gap:1.5rem}
+ .chart-stage .dx-workspace{grid-template-rows:minmax(0,1fr);min-height:0}
+ .chart-stage .dx-workspace .draft-panel{position:static;min-height:0;max-height:none;height:100%}
+ .chart-stage .dx-workspace .chart-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.87fr) minmax(0,1fr);gap:1rem}
+ .chart-stage .dx-workspace .flat-card{padding-top:0}
+ .chart-stage .flat-scroll{min-height:0}
+ .chart-stage .flat-body{height:100%;display:flex;flex-direction:column;justify-content:center;min-width:0;padding-top:0}
+ .chart-stage .flat-row{flex:1 1 0;height:0;min-height:0;max-height:32rem;margin:.4rem auto}
+ .chart-stage .jaw-strip{padding:.7rem 0}
+ .chart-stage .sides{margin:.6rem auto}
+ .chart-stage .dx-workspace .quad-title{padding-inline:.9rem;gap:.65rem}
+ .chart-stage .dx-workspace .side-label{gap:.5rem}
+ .chart-stage .dx-workspace .chart-foot{display:flex;justify-content:space-between;align-items:center}
+}
+@media screen and (min-width:800px) and (max-width:1150px){
+ .chart-stage .chart-card{padding-inline:1.35rem}
+ .chart-stage .tools{gap:1rem}
+ .chart-stage .tools .actions{margin-left:auto;gap:.8rem}
+ .chart-stage .tools .btn,.chart-stage .seg button{padding-inline:1rem}
+ .chart-stage .tools h2{font-size:2.3rem}
+ .chart-stage .quad-title .quad-id,.chart-stage .side-label .ic,.chart-stage #hint{display:none}
+ .chart-stage .dx-workspace{grid-template-columns:minmax(0,1fr) 28rem;gap:1rem}
+ .chart-stage .dx-workspace .chart-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr)}
+ .chart-stage .dx-workspace .quad-title{font-size:1.4rem;padding-inline:.8rem}
+ .chart-stage .dx-workspace .quad-title .ic,.chart-stage .dx-workspace .mini-teeth:before{display:none}
+ .chart-stage .dx-workspace .side-label{font-size:1.4rem}
+ .chart-stage .dx-workspace .trow{grid-template-columns:3.4rem minmax(0,1fr) auto}
+ .chart-stage .dx-workspace .summary{padding-inline:.7rem}
+ .chart-stage .dx-workspace .chart-foot{font-size:1.45rem;gap:.5rem}
+ .chart-stage .dx-workspace .legend{gap:1rem}
+}
+@media screen and (min-width:800px) and (max-height:760px){
+ .chart-stage .chart-foot{padding:.65rem 0;margin-top:.7rem}
+ .chart-stage .dx-head,.chart-stage .draft-body,.chart-stage .draft-note{padding-block:1rem}
+ .chart-stage .draft-panel .dx-head{gap:.5rem}
+ .chart-stage .dx-head p{display:none}
+ .chart-stage #focus-zones,.chart-stage .jaw-pick{padding-bottom:1rem;margin-bottom:1rem}
+}
+@media screen and (max-width:799px){
+ .chart-stage .dx-workspace{display:flex;flex-direction:column}
+ .chart-stage .drawing,.chart-stage .dx-workspace .drawing{height:min(100vw,calc(100dvh - 35rem))}
+ .chart-stage .dx-workspace .draft-panel{position:static;width:100%;height:auto;max-height:none;min-height:0}
+ .chart-stage .chart-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chart-stage .mini-teeth:before{display:none}
+ .chart-stage .side-label{font-size:1.4rem}
+ .chart-stage .actions{flex-wrap:wrap}
+}
+@media print{.diagnoses{display:none}.dx-workspace{display:block}.flat-body{min-width:0}}
+@media print{
+@page{size:A4 portrait;margin:10mm}
+html{font-size:7px}body{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:white}
+#profile,#content{display:block;height:auto;overflow:visible;padding:0}
+.tools .actions,.seg,.tabs,.quick,.metadata,.totals,.titlebar,#veil,#toast,#tip,#hint,.cell-head .find,.cell-head .ws-select,.cell-actions,.print-hide,.icon,.only-screen{display:none!important}
+.chart-layout{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:1rem}
+.chart-card{padding:1rem 0}.card{box-shadow:none}
+.drawing{position:relative;grid-row:auto;grid-column:auto;height:auto}
+.trow{min-height:3rem;grid-template-columns:4rem minmax(0,1fr) auto}
+.trow .summary{font-size:1.35rem;white-space:normal;padding:.6rem}.trow .summary .txt{overflow:visible;white-space:normal}
+.quad-title{font-size:1.4rem}.quad-title .quad-id{display:none}
+.history{padding:1rem 0}.history table{min-width:0;font-size:1.3rem}tr,.chart-card{break-inside:avoid}
+td,th{padding:.8rem .4rem}.scroll{overflow:visible}.history tr[hidden]{display:table-row!important}
+}
+</style>
+</head>
+<body>
+<div id="shell" hidden></div>
+<div id="profile">
+<header class="profile-head" id="head"></header>
+<main id="content"></main>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="veil" hidden></div>
+<div id="toast" role="status" aria-live="polite" class="flex" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"d").toLowerCase().trim();
+
+const paths={
+x:'M5 5l14 14M5 19L19 5',plus:'M5 12h14M12 5v14',down:'M6 9l6 6 6-6',back:'M20 12H4m6-6-6 6 6 6',next:'M4 12h16m-6-6 6 6-6 6',check:'m4 12 5 5L20 6',
+person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z',
+chart:'M6 3H3v18h18V3h-3M8 2h8v4H8zM9 11h6m-3-3v6M7 17h10',
+tooth:'M12 5C9 2 5 1 3.4 5c-1.3 3.3 1.3 6 1.7 8 .3 2.1.8 8 3.2 8 2.1 0 1-8 3.7-8s1.6 8 3.7 8c2.4 0 2.9-5.9 3.2-8 .4-2 3-4.7 1.7-8C19 1 15 2 12 5Zm0 0 2 1',
+cal:'M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm3-2v4m8-4v4M3 9h18M8 13h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1',
+phone:'M15 3q6 .6 6 6m-6-2q2 .5 2 2M5 3l4 1 1 5-2.2 1.6q1.9 4 5.6 5.6L15 14l5 1 1 4q0 2-3 2C9 20 4 15 3 6q0-3 2-3Z',
+chat:'M3 4h18v14H8l-5 4ZM7 9h10M7 13h7',wallet:'M20 9V6H5q-4 0-1-3h13v3M3 5v15h17v-5M22 10h-7v5h7z',
+bill:'M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6m-6 4h6m-6 4h3',
+shield:'M12 2 3 5v6q1 7 9 11 8-4 9-11V5ZM8 12l3 3 5-6',
+todo:'M8 4H3v17h18V4h-5M8 2h8v4H8zm-1 11 3 3 7-7',
+dollar:'M12 2v20m5-16h-7a4 3 0 0 0 0 6h4a4 3 0 0 1 0 6H6',
+photo:'M3 4h18v16H3ZM3 17l6-7 7 10m-2-4 3-4 4 5M17 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+heart:'M12 21 3 11C-1 5 7-1 12 6 17-1 25 5 21 11Z',
+lab:'m7 3 5-1 3 10-5 2ZM5 21h15m-7-3a6 6 0 0 0 3-11m-9 9h5m-3 1v4',
+history:'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-5v6l4 2',
+print:'M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6ZM18 12h.5',
+search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 5 5',
+edit:'M13 5H4v16h16v-9M9 15l1-4 9-9 3 3-9 9z',
+trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-8 4v7m4-7v7',
+menu:'M3 5h18M3 12h18M3 19h18',bar:'M4 20V9h3v11zm7 0V3h3v17zm7 0v-7h3v7z',
+grid:'M3 3h7v7H3zm0 11h7v7H3zm11 0h7v7h-7zm0-11h7v7h-7z',
+truck:'M3 15V4h11v12H9m5-9h4l4 6v3h-2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+settings:'M12 8a4 4 0 1 1 0 8 4 4 0 1 1 0-8M10 2h4l1 3 3-1 3 3-1 3 2 1v3l-3 1 1 3-3 3-3-1-1 2h-3l-1-3-3 1-3-3 1-3-2-1v-3l3-1-1-3 3-3 2 1z',
+info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.3',
+save:'M4 3h13l4 4v14H3V3ZM8 3v6h8V3M8 21v-8h8v8',
+lock:'M5 10h14v11H5zm3 0V7a4 4 0 0 1 8 0v3'
+};
+function ic(id){return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[id]}"/></svg>`}
+const iconBtn=(act,i,label)=>`<button class="icon" data-act="${act}" aria-label="${label}" title="${label}">${ic(i)}</button>`;
+const btn=(act,i,label,cls='')=>`<button class="btn ${cls}" data-act="${act}">${i?ic(i):''}${label}</button>`;
+let toastTimer;
+function toast(msg){$('#toast').innerHTML=ic('check')+esc(msg);$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,3000)}
+const nav=['Thông tin','Bệnh án','Chẩn đoán','Lịch hẹn','Giao dịch','Hóa đơn','Bảo hành','Hoạt động','Cơ hội','Thư viện','Gói thành viên','Labo','Lịch sử thay đổi'];
+const navIcons=['person','chart','tooth','cal','wallet','bill','shield','todo','dollar','photo','heart','lab','todo'];
+function shell(){
+const items=['Biểu đồ','Lịch hẹn','POS','Kinh doanh','Tiếp thị','Khách hàng','Danh mục','Vận chuyển','Nhân sự','Nhà cung cấp','Báo cáo','Labo','Thiết lập'];
+$('#shell').innerHTML=`<aside class="rail"><div class="brand"><span>WISERE</span>${iconBtn('fold','menu','Thu gọn hoặc mở menu')}</div>${items.map((name,i)=>`<div class="rail-item ${i===5?'active':''}"><span>${name}</span><i>${ic(['bar','cal','wallet','bill','chat','person','grid','truck','person','grid','bar','lab','settings'][i])}</i></div>`).join('')}</aside>
+<div class="flex shell-head"><h1>Khách hàng</h1><div class="push flex gap2">${ic('search')}${ic('cal')}${ic('chat')}<div class="avatar">Q</div></div></div>
+<div class="shell-tabs flex">${['Tiềm năng','Cá nhân','Sổ khám bệnh','Danh sách đơn thuốc','Tổ chức','Cơ hội','Hoạt động'].map((t,i)=>`<span class="flex tab ${i===1?'active':''}">${t}</span>`).join('')}</div>
+<main class="shell-main"><h2>Khách hàng cá nhân</h2><button class="card shell-row flex gap2" data-act="open"><span class="avatar">K</span><strong>Khách hàng mẫu</strong><span class="muted">KH0001</span><span class="push link">Chi tiết khách hàng</span>${ic('next')}</button></main>`;
+}
+function header(){
+$('#head').innerHTML=`<div class="titlebar"><h2>Chi tiết khách hàng</h2>${iconBtn('close','x','Đóng hồ sơ')}</div>
+<div class="identity flex"><div class="flex customer"><div class="avatar">K</div><div><h4>Khách hàng mẫu</h4><span class="customer-code">KH0001</span></div></div>
+<div class="quick flex">${['cal','phone','chat'].map(i=>`<span class="icon">${ic(i)}</span>`).join('')}</div>
+<div class="metadata flex"><span class="header-field" style="color:#00adca">Đã khám &amp; Tư vấn ${ic('down')}</span><span class="header-field">Dự kiến hoàn thành ${ic('cal')}</span></div>
+<div class="totals flex"><div><b>0 ₫</b>Doanh số</div><div class="debt"><b>0 ₫</b>Công nợ</div><div><b>0 ₫</b>Số dư ví</div></div></div>
+<nav class="tabs" aria-label="Hồ sơ khách hàng">${nav.map((t,i)=>`<button class="tab ${page===i?'active':''}" ${i>2?'disabled':''} data-act="page:${i}" ${page===i?'aria-current="page"':''}>${ic(navIcons[i])}${t}</button>`).join('')}</nav>`;
+}
+const q=t=>Math.floor(t/10),upper=t=>[1,2,5,6].includes(q(t)),right=t=>[1,4,5,8].includes(q(t)),front=t=>t%10<=(t>50?3:5);
+const group=t=>t%10<=2?'inc':t%10===3?'can':t>50||t%10>5?'mol':'pre';
+const toothName=t=>({inc:t%10===1?'Răng cửa giữa':'Răng cửa bên',can:'Răng nanh',mol:'Răng hàm lớn',pre:'Răng hàm nhỏ'})[group(t)];
+const archName=t=>'Hàm '+(upper(t)?'trên':'dưới')+' bên '+(right(t)?'phải':'trái');
+const areaNames={O:'Mặt nhai',I:'Rìa cắn',M:'Mặt gần',D:'Mặt xa',B:'Mặt má',La:'Mặt môi',P:'Mặt vòm miệng',Li:'Mặt lưỡi',C:'Cổ răng',R:'Chân răng'};
+// Phép đối xứng của SVG được xử lý riêng với thứ tự danh sách trong Bệnh án.
+function faceCodes(t){return [front(t)?'La':'B','M',upper(t)?'P':'Li','D',front(t)?'I':'O','C','R']}
+function zones(t){
+ const codes=faceCodes(t);
+ if([2,4,6,8].includes(q(t))) [codes[1],codes[3]]=[codes[3],codes[1]];
+ return codes
+}
+function quadrant(n){return Array.from({length:child?5:8},(_,i)=>(n+(child?4:0))*10+(n>2?(child?5:8)-i:i+1))}
+function arches(){return [[...quadrant(1).reverse(),...quadrant(2)],[...quadrant(4),...quadrant(3).reverse()]]}
+
+// Bệnh án trên Wisere test, 25/12/2026. Mỗi mã có một chế độ, từng tên có khóa riêng.
+const catalog=[
+ {"code":"K00.0","name":"Ít răng","mode":"whole","sym":"absent"},
+ {"code":"K00.1","name":"Răng thừa","mode":"whole","sym":"general"},
+ {"code":"K00.2","name":"Răng to","mode":"whole","sym":"other"},
+ {"code":"K00.3","name":"Lốm đốm men. Loại trừ cặn lắng tích tự trên răng (K03.6)","mode":"whole","sym":"discolor"},
+ {"code":"K00.4","name":"Rối loạn tạo răng","mode":"whole","sym":"discolor"},
+ {"code":"K00.5","name":"Răng vỏ sò","mode":"whole","sym":"discolor"},
+ {"code":"K00.6","name":"Rối loạn mọc răng","mode":"whole","sym":"other"},
+ {"code":"K00.7","name":"Hội chứng mọc răng","mode":"whole","sym":"general"},
+ {"code":"K00.8","name":"Rối loạn khác về phát triển răng","mode":"whole","sym":"discolor"},
+ {"code":"K00.9","name":"Rối loạn tạo răng không xác định","mode":"whole","sym":"other"},
+ {"code":"K01.0","name":"Răng ngầm","mode":"whole","sym":"impacted"},
+ {"code":"K01.1","name":"Răng mọc kẹt","mode":"whole","sym":"tilted"},
+ {"code":"K02.0","name":"Sâu men răng","mode":"area","sym":"caries"},
+ {"code":"K02.1","name":"Sâu ngà răng","mode":"area","sym":"caries"},
+ {"code":"K02.2","name":"Sâu cement răng","mode":"area","sym":"caries"},
+ {"code":"K02.3","name":"Sâu răng ngưng tiến triển","mode":"area","sym":"caries"},
+ {"code":"K02.4","name":"Huỷ khoảng mô cứng nhiều răng","mode":"whole","sym":"destroyed"},
+ {"code":"K02.5","name":"Sâu răng có hở tuỷ","mode":"area","sym":"caries"},
+ {"code":"K02.8","name":"Sâu răng khác","mode":"area","sym":"caries"},
+ {"code":"K02.9","name":"Sâu răng, không đặc hiệu","mode":"area","sym":"caries"},
+ {"code":"K03.0","name":"Mòn mặt nhai của răng","mode":"area","sym":"wear"},
+ {"code":"K03.1","name":"Mòn răng cơ học","mode":"area","sym":"wear"},
+ {"code":"K03.2","name":"Mòn răng hoá học","mode":"whole","sym":"wear"},
+ {"code":"K03.3","name":"Tiêu răng bệnh lý","mode":"whole","sym":"apex"},
+ {"code":"K03.4","name":"Quá sản cement răng","mode":"whole","sym":"other"},
+ {"code":"K03.5","name":"Dính khớp răng","mode":"whole","sym":"other"},
+ {"code":"K03.6","name":"Cao răng","mode":"whole","sym":"calculus"},
+ {"code":"K03.7","name":"Đổi màu mô cứng sau mọc răng","mode":"whole","sym":"discolor"},
+ {"code":"K03.8","name":"Nhạy cảm ngà","mode":"whole","sym":"other"},
+ {"code":"K03.9","name":"Bệnh mô cứng của răng, không đặc hiệu","mode":"whole","sym":"other"},
+ {"code":"K04.0","name":"Viêm tuỷ răng","mode":"whole","sym":"pulpitis"},
+ {"code":"K04.1","name":"Hoại tử tủy răng","mode":"whole","sym":"pulpitis"},
+ {"code":"K04.2","name":"Thoái hoá tuỷ răng","mode":"whole","sym":"pulpitis"},
+ {"code":"K04.3","name":"Ngà răng thứ phát hay không đều","mode":"whole","sym":"pulpitis"},
+ {"code":"K04.4","name":"Viêm quanh chóp cấp tính có nguồn gốc tuỷ răng","mode":"whole","sym":"apex"},
+ {"code":"K04.5","name":"Viêm quanh chóp răng mạn tính","mode":"whole","sym":"apex"},
+ {"code":"K04.6","name":"Áp xe quanh chóp răng có lỗ rò","mode":"whole","sym":"apex"},
+ {"code":"K04.7","name":"Áp xe quanh chóp răng không có lỗ rò","mode":"whole","sym":"apex"},
+ {"code":"K04.8","name":"Nang chân răng","mode":"whole","sym":"cyst"},
+ {"code":"K04.9","name":"Các bệnh lý khác và không đặc hiệu của mô tuỷ và mô quanh chóp","mode":"whole","sym":"other"},
+ {"code":"K05.0","name":"Viêm lợi (nướu) cấp tính","mode":"whole","sym":"gingivitis"},
+ {"code":"K05.1","name":"Viêm lợi ( nướu) mạn tính","mode":"whole","sym":"gingivitis"},
+ {"code":"K05.2","name":"Áp xe nha chu","mode":"whole","sym":"perio"},
+ {"code":"K05.3","name":"Viêm nha chu - Phức tạp","mode":"whole","sym":"perio"},
+ {"code":"K05.4","name":"Thoái hoá quanh răng","mode":"whole","sym":"perio"},
+ {"code":"K05.5","name":"Các bệnh vùng quanh răng khác","mode":"whole","sym":"perio"},
+ {"code":"K05.6","name":"Bệnh quanh răng, không đặc hiệu","mode":"whole","sym":"perio"},
+ {"code":"K06.0","name":"Tụt lợi ( nướu)","mode":"whole","sym":"recession"},
+ {"code":"K06.1","name":"Phì đại lợi","mode":"whole","sym":"gingivitis"},
+ {"code":"K06.2","name":"Tăng sản kích thước của sống hàm (tăng sản do hàm giả)","mode":"whole","sym":"general"},
+ {"code":"K06.8","name":"U nướu dạng xơ","mode":"whole","sym":"general"},
+ {"code":"K06.9","name":"Rối loạn ở lợi ( nướu) và sống hàm, không đặc hiệu","mode":"whole","sym":"general"},
+ {"code":"K07.0","name":"Bất thường lớn về kích thước xương hàm","mode":"whole","sym":"general"},
+ {"code":"K07.1","name":"Bất thường tương quan sọ mặt","mode":"whole","sym":"general"},
+ {"code":"K07.2","name":"Bất thường tương quan cung răng","mode":"whole","sym":"general"},
+ {"code":"K07.3","name":"Xoay xủa một hoặc nhiều răng","mode":"whole","sym":"tilted"},
+ {"code":"K07.4","name":"Khớp cắn lệch không xác định","mode":"whole","sym":"general"},
+ {"code":"K07.5","name":"Đóng hàm bất thường","mode":"whole","sym":"general"},
+ {"code":"K07.6","name":"Loạn năng khớp thái dương hàm","mode":"whole","sym":"general"},
+ {"code":"K07.8","name":"Các bất thường răng mặt khác","mode":"whole","sym":"general"},
+ {"code":"K07.9","name":"Bất thường răng mặt, không đặc hiệu","mode":"whole","sym":"general"},
+ {"code":"K08.0","name":"Mẻ răng do nguyên nhân hệ thống","mode":"whole","sym":"missing"},
+ {"code":"K08.1","name":"Mất răng do tai nạn, do nhổ răng hay bệnh nha chu khu trú","mode":"whole","sym":"missing"},
+ {"code":"K08.2","name":"Teo sống hàm","mode":"whole","sym":"general"},
+ {"code":"K08.3","name":"Chân răng còn sót","mode":"whole","sym":"rootonly"},
+ {"code":"K08.8","name":"Hở ổ răng (tiến triển)","mode":"whole","sym":"other"},
+ {"code":"K08.9","name":"Bệnh của răng và cấu trúc nâng đỡ, không đặc hiệu","mode":"whole","sym":"other"},
+ {"code":"K09.0","name":"Nang nguồn gốc răng","mode":"whole","sym":"general"},
+ {"code":"K09.1","name":"Nang vùng miệng không có nguồn gốc răng","mode":"whole","sym":"general"},
+ {"code":"K09.2","name":"Nang khác của xương hàm","mode":"whole","sym":"general"},
+ {"code":"K09.8","name":"Hạt Epstein","mode":"whole","sym":"general"},
+ {"code":"K09.9","name":"Nang vùng miệng không đặc hiệu","mode":"whole","sym":"general"},
+ {"code":"K10.0","name":"Rối loạn phát triển của xương hàm","mode":"whole","sym":"general"},
+ {"code":"K10.1","name":"U hạt tế bào khổng lồ, trung tâm","mode":"area","sym":"general"},
+ {"code":"K10.2","name":"Tình trạng viêm của xương hàm","mode":"area","sym":"general"},
+ {"code":"K10.3","name":"Viêm ổ răng xương hàm","mode":"whole","sym":"drysocket"},
+ {"code":"K10.8","name":"Bệnh xác định khác của xương hàm","mode":"area","sym":"general"},
+ {"code":"K10.9","name":"Bệnh xương hàm, không đặc hiệu","mode":"whole","sym":"general"},
+ {"code":"K11.0","name":"Teo tuyến nước bọt","mode":"whole","sym":"general"},
+ {"code":"K11.1","name":"Phì đại tuyến nước bọt","mode":"whole","sym":"general"},
+ {"code":"K11.2","name":"Viêm tuyến nước bọt","mode":"whole","sym":"general"},
+ {"code":"K11.3","name":"Áp xe tuyến nước bọt","mode":"whole","sym":"general"},
+ {"code":"K11.4","name":"Lỗ rò tuyến nước bọt","mode":"whole","sym":"general"},
+ {"code":"K11.5","name":"Sỏi tuyến nước bọt","mode":"whole","sym":"general"},
+ {"code":"K11.6","name":"Nang nhái","mode":"whole","sym":"general"},
+ {"code":"K11.7","name":"Rối loạn tiết nước bọt","mode":"whole","sym":"general"},
+ {"code":"K11.8","name":"Bệnh khác của tuyến nước bọt","mode":"whole","sym":"general"},
+ {"code":"K11.9","name":"Bệnh tuyến nước bọt, không đặc hiệu","mode":"whole","sym":"general"},
+ {"code":"K12.0","name":"Loét Bedanar","mode":"whole","sym":"general"},
+ {"code":"K12.1","name":"Viêm miệng - Loét","mode":"whole","sym":"general"},
+ {"code":"K12.2","name":"Áp xe dưới hàm","mode":"whole","sym":"general"},
+ {"code":"K12.3","name":"Viêm miệng (loét)","mode":"whole","sym":"general"},
+ {"code":"K13.0","name":"Bệnh của môi","mode":"whole","sym":"general"},
+ {"code":"K13.1","name":"Đau má và môi","mode":"whole","sym":"general"},
+ {"code":"K13.2","name":"Vòm miệng của người hút thuốc","mode":"whole","sym":"general"},
+ {"code":"K13.3","name":"Bạch sản dạng tóc","mode":"whole","sym":"general"},
+ {"code":"K13.4","name":"U hạt sinh mủ của niêm mạc miệng","mode":"whole","sym":"general"},
+ {"code":"K13.5","name":"Xơ hóa dưới niêm mạc miệng","mode":"whole","sym":"general"},
+ {"code":"K13.6","name":"Tăng sản do kích thích của niêm mạc miệng","mode":"whole","sym":"general"},
+ {"code":"K13.7","name":"Bệnh niêm mạc miệng khu trú","mode":"whole","sym":"general"},
+ {"code":"K14.0","name":"Viêm lưỡi","mode":"whole","sym":"general"},
+ {"code":"K14.1","name":"Lưỡi bản đồ","mode":"whole","sym":"general"},
+ {"code":"K14.2","name":"Viêm lưỡi dạng thoi","mode":"whole","sym":"general"},
+ {"code":"K14.3","name":"Phì đại gai lưỡi","mode":"whole","sym":"general"},
+ {"code":"K14.4","name":"Teo gai lưỡi","mode":"whole","sym":"general"},
+ {"code":"K14.5","name":"Có khe lưỡi","mode":"whole","sym":"general"},
+ {"code":"K14.6","name":"Đau lưỡi","mode":"whole","sym":"general"},
+ {"code":"K14.8","name":"Bệnh khác của lưỡi","mode":"whole","sym":"general"},
+ {"code":"K14.9","name":"Bệnh lưỡi, không đặc hiệu","mode":"whole","sym":"general"},
+ {"code":"Q38.1","name":"Dị tật cứng lưỡi | Dính lưỡi (bẩm sinh)","mode":"whole","sym":"general"},
+ {"code":"S02.5","name":"Bị gãy, bị vỡ răng| chân răng","mode":"area","sym":"fracture"},
+ {"code":"S02.50","name":"Bị gãy, bị vỡ răng| chân răng","mode":"area","sym":"fracture"},
+ {"code":"S02.51","name":"Bị gãy, bị vỡ răng| chân răng","mode":"area","sym":"fracture"},
+ {"code":"T85.7","name":"Nhiễm trùng và/ hoặc phản ứng viêm do thiết bị/ dụng cụ nhân tạo khác, cấy và/ hoặc ghép bên trong","mode":"whole","sym":"general"},
+ {"code":"T85.8","name":"Biến chứng khác của thiết bị/ dụng cụ nhân tạo, cấy và/ hoặc ghép bên trong, không phân loại mục khác","mode":"whole","sym":"general"},
+ {"code":"T85.9","name":"Biến chứng không xác định của thiết bị/ dụng cụ nhân tạo cấy và/ hoặc ghép bên trong","mode":"whole","sym":"general"},
+ {"code":"Z01.2","name":"Khám, kiểm tra (tổng quát) (thường quy) răng","mode":"whole","sym":"general"},
+ {"code":"Z48.0","name":"Chăm sóc liên quan băng và/hoặc vết khâu phẫu thuật - Cắt chỉ","mode":"whole","sym":"general"}
+];
+const variants={
+ "K00.0":["Thiếu răng"],
+ "K00.1":["Răng cối thứ tư","Răng phụ","Răng cận cối","Răng cối xa","Răng kẽ giữa"],
+ "K00.2":["Răng nhỏ","Bất thường kích thước và hình dạng răng","Núm phụ răng cối","Răng buồng tuỷ to","Răng hình chêm (nón)","Hạt men răng","Răng mọc thụt vào","Răng mọc chồng răng","Răng có núm phụ mặt nhai (Loại trừ núm Carabeli)","Sinh đôi của răng","Răng dính đôi của răng","Dính chân răng của răng"],
+ "K00.3":["Đục men không do flour. Loại trừ cặn lắng tích tự trên răng (K03.6)","Răng nhiễm Flour. Loại trừ cặn lắng tích tự trên răng (K03.6)"],
+ "K00.4":["Răng chẻ đôi","Thiếu sản men - Sơ sinh","Răng Turner. Loại trừ răng Hutchinson và răng cối nhiều múi trong giang mai bẩm sinh (A.50.0). Cặn lắng tích tự trên răng (K03.6)","Thiếu sản men - Sau sinh","Thiếu sản men - Trước sinh","Bất sản và thiểu sản chất ngà răng","Loạn sản răng khu trú. Loại trừ răng Hutchinson và răng cối nhiều múi trong giang mai bẩm sinh (A.50.0). Cặn lắng tích tự trên răng (K03.6)"],
+ "K00.5":["Tạo men không hoàn toàn","Các rối loạn di truyền cấu trúc răng, không phân loại nơi khác","Tạo ngà không hoàn toàn","Tạo răng không hoàn toàn","Loạn sinh ngà"],
+ "K00.6":["Răng mọc sớm - Sơ sinh","Răng mọc sớm - Trước kỳ mọc răng","Răng mọc sớm - Trước kỳ rụng răng sữa","Răng sữa không rụng, vẫn tồn tại","Răng mọc sớm - Lúc sinh"],
+ "K00.8":["Nhuộm màu răng do yếu tố nội sinh không xác định","Biến đổi màu trong quá trình tạo răng"],
+ "K00.9":["Rối loạn phát triển răng, không đặc hiệu"],
+ "K02.0":["Sâu men răng. Sang thương đốm trắng (sâu mới chớm)"],
+ "K02.4":["Huỷ răng thâm đen","Răng thâm đen ở trẻ em"],
+ "K03.0":["Mòn răng - răng quá mức","Mòn mặt tiếp cận của răng"],
+ "K03.1":["Mòn răng do: Nghề nghiệp","Mòn răng do: Thói quen","Mòn răng do: Bột đánh răng","Mòn răng do: Tập tục","Mòn răng do: Truyền thống","Khiếm khuyết hình chêm không xác định của răng"],
+ "K03.2":["Mòn men răng do: Chế độ ăn uống","Mòn men răng do nghề nghiệp","Mòn men răng không rõ nguyên nhân","Mòn men răng do: Nôn trường diễn (tình trạng nôn, buồn nôn mạn tính, kéo dài)","Mòn men răng không xác định","Mòn men răng do: Dược chất và thuốc"],
+ "K03.3":["Tiêu răng do nguyên nhân ngoại sinh (ngoại tiêu)","U hạt tuỷ răng do nguyên nhân bên trong (nội tiêu)"],
+ "K03.6":["Cặn lắng (tăng tích tụ) trên răng - Xanh","Nhuộm màu răng - Ngoại lai không xác định","Cặn lắng (tăng tích tụ) trên răng - Đen","Cặn lắng (tăng tích tụ) trên răng - Màu trầu không","Cao răng - Trên nướu","Nhuộm màu răng - Không xác định","Cặn lắng (tăng tích tụ) trên răng - Thuốc lá","Cao răng - Dưới nướu","Cặn lắng (tăng tích tụ) trên răng - Vàng chanh","Cặn lắng (tăng tích tụ) trên răng - Chất trắng"],
+ "K03.8":["Bệnh mô cứng đặc hiệu khác của răng","Men răng nhiễm xạ"],
+ "K04.0":["Viêm tuỷ răng - Có thể hồi phục","Viêm tuỷ răng - Không thể hồi phục","Viêm tuỷ răng - Mạn (quá mềm) (loét)","Viêm tuỷ răng - Cấp","Viêm tuỷ răng - Không xác định"],
+ "K04.2":["Răng nhỏ, tuỷ - Sỏi","Răng nhỏ, tuỷ - Vôi hoá"],
+ "K04.3":["Tạo mô cứng bất thường trong tuỷ"],
+ "K04.5":["U hạt chân răng và quanh chân răng","Viêm nha chu chân răng không xác định"],
+ "K04.6":["Răng: áp xe có ổ","Nang răng: áp xe có ổ"],
+ "K04.7":["Nha chu quanh chân răng: áp xe không xác định","Răng: áp xe không xác định","Nang răng: áp xe không xác định"],
+ "K04.8":["Nang - Nha chu quanh chân răng","Nang - Còn sót cuống","Nang - Quanh chân răng"],
+ "K05.1":["Viêm lợi (mạn) - Loét","Viêm lợi (mạn) - Viền lợi (nướu) đơn thuần","Viêm lợi (mạn) - Tăng sản","Viêm lợi (mạn) - Tróc vảy","Viêm lợi (mạn) - Không xác định"],
+ "K05.2":["Viêm quanh răng cấp tính","Áp xe cận răng"],
+ "K05.3":["Viêm nha chu - Không xác định","Viêm quanh răng mạn tính","Viêm nha chu - Đơn thuần"],
+ "K05.4":["Thoái hoá quanh răng thiếu niên"],
+ "K06.0":["Tụt lợi - Sau nhiễm trùng","Tụt lợi - Sau phẫu thuật","Tụt lợi - Khu trú","Tụt lợi - Toàn bộ"],
+ "K06.1":["Bệnh sợi nướu"],
+ "K06.2":["Tổn thương lợi ( nướu) và sống hàm liên quan tới chấn thương"],
+ "K06.8":["U hạt tế bào khổng lồ ngoại biên","Sống hàm di động","U nướu tế bào khổng lồ","Rối loạn đặc hiệu khác của lợi ( nướu) và sống hàm","U hạt sinh mủ ở nướu"],
+ "K07.0":["Tật hàm nhỏ - Hàm trên","Tăng sản - thiểu sản - Hàm dưới","Tật hàm to - Hàm dưới","Tật hàm to - Hàm trên","Tật hàm nhỏ - Hàm dưới","Tăng sản - thiểu sản - Hàm trên"],
+ "K07.1":["Bất đối xứng xương hàm","Hàm nhô ra - Hàm dưới","Hàm nhô ra - Hàm trên","Hàm thụt vào - Hàm dưới","Hàm thụt vào - Hàm trên"],
+ "K07.2":["Cắn hở - Răng trước","Cắn hở - Răng sau","Bậc xuống xa","Cắn chéo - Răng sau","Cắn chéo - Răng trước","Khớp cắn (quá mức) - Ngang","Khớp cắn (quá mức) - Dọc","Khớp cắn (quá mức) - Chỉa","Răng sau hàm dưới nghiêng trong","Lệch đường giữa cung răng","Bậc xuống gần","Khớp cắn (quá mức) - Sâu"],
+ "K07.3":["Lệch chỗ của một hoặc nhiều răng","Đảo chỗ của một hoặc nhiều răng","Bất thường chức năng răng mặt","Răng kẹt hoặc răng ngầm ở vị trí bất thường","Khoảng hở, bất thường của một hoặc nhiều răng","Chen xô lệch của một hoặc nhiều răng","Có khe răng của một hoặc nhiều răng"],
+ "K07.5":["Khớp cắn lệch do - Thở đường miệng","Khớp cắn lệch do - Tật cắn lưỡi, môi hoặc ngón tay","Khớp cắn lệch do - Nuốt bất thường","Bất thường chức năng hàm mặt"],
+ "K07.6":["Hội chứng phức hợp Costen","Hàm hở","Rối loạn chức năng đau khớp thái dương hàm","Lệch khớp thái dương hàm"],
+ "K07.8":["Điều chỉnh thiết bị chỉnh nha"],
+ "K08.8":["Phát triển ổ răng bất thường","Đau răng không xác định","Bệnh đặc hiệu khác của răng và cấu trúc nâng đỡ","Nhô xương ổ không xác định"],
+ "K09.0":["Nang - Thuộc nướu","Nang - Dạng nang","Nang - Thuộc răng","Nang - Mọc răng","Nang - Bên chân răng","Nang - Tiên phát"],
+ "K09.1":["Nang của: Mũi - môi (mũi - ổ răng)","Nang của: Ống khẩu cái - mũi (ống răng cửa)"],
+ "K09.2":["Nang xương hàm - Do chấn thương","Nang xương hàm - Do xuất huyết","Nang xương hàm - Do phình động mạch","Nang xương hàm - Không xác định"],
+ "K09.8":["Nang biểu mô Lympho của miệng","Nang bì của miệng","Nang biểu bì của miệng","Nang khác ở vùng miệng, không phân loại nơi khác"],
+ "K10.0":["Nang xương hàm tiền ẩn","Nang Stafne","Lồi rắn - Hàm dưới","Lồi rắn - Khẩu cái"],
+ "K10.2":["Viêm xương - tuỷ (sơ sinh) của xương hàm (cấp) (mãn) (nung mủ)","Viêm màng xương của xương hàm (cấp) (mãn) (nung mủ)","Hoại tử xương do phóng xạ của xương hàm (cấp) (mãn) (nung mủ)","Viêm xương của xương hàm (cấp) (mãn) (nung mủ)","Mảnh xương chết"],
+ "K10.8":["Lồi cầu một bên - Thiếu sản","Lồi cầu một bên - Tăng sản","Loạn sản sợi của xương hàm","Bọc phình má","Lồi xương của xương hàm"],
+ "K11.5":["Bệnh sỏi của tuyến hay ống tuyến"],
+ "K11.6":["Niêm dịch Nang ứ dịch của tuyến nước bọt","Nang nhầy tuyến nước bọt","Niêm dịch Nang do tăng tiết của tuyến nước bọt"],
+ "K11.7":["Tăng tiết","Khô miệng","Giảm tiết"],
+ "K11.8":["Lạc chỗ tuyến nước bọt","Loạn sản tuyến nước bọt hoại tử","Bệnh Mikulicz","Tổn thương biểu mô lympho lành tính của tuyến nước bọt","Co thắt ống nước bọt","Hẹp ống nước bọt"],
+ "K12.0":["Viêm miệng do herpes vi rút","Viêm quang hạch hoại tử niêm mạc tái phát","Viêm miệng có loét - Nhiều","Loét miệng tái diễn","Viêm miệng có loét - Ít"],
+ "K12.1":["Viêm miệng - Không xác định","Dạng khác của viêm miệng","Viêm miệng - Do răng giả","Viêm miệng - Bóng nước"],
+ "K12.2":["Viêm mô tế bào và áp xe của miệng","Viêm mô tế bào ở miệng (sàn miệng)"],
+ "K12.3":["Viêm niêm mạc (miệng) (miệng - hầu) - Do tia xạ","Viêm niêm mạc (miệng) (miệng - hầu) - Do vi rút","Viêm niêm mạc (miệng) (miệng - hầu) - Do thuốc","Viêm niêm mạc (miệng) (miệng - hầu) - Không xác định"],
+ "K13.0":["Viêm môi - Không xác định","Viêm môi - Mép","Viêm môi - Tróc","Viêm môi - Tuyến","Đau môi","Nứt mép","Chốc mép"],
+ "K13.2":["Bạch sản và rối loạn khác của thượng bì miệng, bao gồm lưới","Hồng sản niêm mạc miệng bao gồm lưỡi","Phù trắng niêm mạc miệng bao gồm lưỡi","Bạch sản sừng hoá do thuốc lá ở vòm miệng"],
+ "K13.4":["U hạt và tổn thương dạng u hạt của niêm mạc miệng","U hạt nhiễm bạch cầu ái toan của niêm mạc miệng","U dạng mụn cơm của niêm mạc miệng"],
+ "K13.5":["Hoá sợi dưới niêm mạc lưỡi"],
+ "K13.7":["Tổn thương khác và không xác định của niêm mạc miệng"],
+ "K14.0":["Áp xe lưỡi","Loét (chấn thương) của lưỡi"],
+ "K14.1":["Viêm lưỡi tróc mảng","Viêm lưỡi chuyển vị lành tính"],
+ "K14.3":["Lưỡi dạng tóc đen","Lưỡi có lớp áo ngoài","Lưỡi đen"],
+ "K14.4":["Viêm lưỡi teo"],
+ "K14.5":["Có luống lưỡi","Lưỡi gấp nếp","Có rãnh lưỡi"],
+ "K14.6":["Cảm giác bỏng lưỡi"],
+ "K14.8":["Hình khía của lưỡi","To lưỡi","Phì đại của lưỡi","Teo lưỡi"],
+ "K14.9":["Bệnh lý lưỡi không xác định"],
+ "Z48.0":["Chăm sóc liên quan băng và/hoặc vết khâu phẫu thuật - Thay băng"]
+};
+const excelLookup={"khong co rang":["K00.0"],"rang dom mau":["K00.3"],"bat san va thieu san chat nga rang. loai tru rang hutchinson va rang coi nhieu mui trong giang mai bam sinh (a.50.0). can lang tich tu tren rang (k03.6)":["K00.4"],"rang che doi. loai tru rang hutchinson va rang coi nhieu mui trong giang mai bam sinh (a.50.0). can lang tich tu tren rang (k03.6)":["K00.4"],"thieu san men (so sinh) (sau sinh) (truoc sinh). loai tru rang hutchinson va rang coi nhieu mui trong giang mai bam sinh (a.50.0). can lang tich tu tren rang (k03.6)":["K00.4"],"rang moc som (luc sinh, so sinh, truoc ky moc rang, truoc ky rung rang sua)":["K00.6"],"rang moc ngam":["K01.0"],"mon rang do: + bot danh rang + thoi quen + nghe nghiep + tap tuc + truyen thong":["K03.1"],"mon men rang do: + che do an uong + duoc chat va thuoc + non truong dien (tinh trang non, buon non man tinh, keo dai)":["K03.2"],"cao rang + duoi nuou + tren nuou":["K03.6"],"can lang (tang tich tu) tren rang + mau trau khong + den + xanh + chat trang + vang chanh + thuoc la":["K03.6"],"nhuom mau rang + khong xac dinh + ngoai lai khong xac dinh":["K03.6"],"doi mau mo cung sau moc rang. loai tru cao rang, can lang (tang tich tu) tren rang (k03.6)":["K03.7"],"viem tuy rang + khong xac dinh + cap + man (qua mem) (loet) + khong the hoi phuc + co the hoi phuc":["K04.0"],"rang nho, tuy: + voi hoa + soi":["K04.2"],"viem nha chu chan rang cap khong xac dinh":["K04.4"],"nang: + quanh chan rang + nha chu quanh chan rang + con sot cuong loai tru: nang nha chu ben (k09.0)":["K04.8"],"viem loi (nuou) cap tinh loai tru: viem nuou loet hoai tu cap (a69.1) viem mieng nuou do vi rut herpes (b00.2)":["K05.0"],"viem loi (man): + khong xac dinh + troc vay + tang san + vien loi (nuou) don thuan + loet":["K05.1"],"viem quanh than rang cap tinh loai tru: viem nha chu chan rang cap (k04.4) ap xe quanh chan rang (k04.7) rang ap xe co lo ro (k04.6)":["K05.2"],"viem quanh than rang man tinh":["K05.3"],"viem nha chu + khong xac dinh + phuc tap + don thuan":["K05.3"],"tut loi (toan bo ) (khu tru) (sau nhiem trung) (sau phau thuat)":["K06.0"],"tang san - thieu san + ham duoi + ham tren loai tru: benh to dau cuc (e22.0) hoi chung robin (q87.0)":["K07.0"],"tat ham to (ham duoi) (ham tren) loai tru: benh to dau cuc (e22.0) hoi chung robin (q87.0)":["K07.0"],"tat ham nho (ham duoi) (ham tren) loai tru: benh to dau cuc (e22.0) hoi chung robin (q87.0)":["K07.0"],"ham nho ra (ham duoi) (ham tren)":["K07.1"],"ham thut vao (ham duoi) (ham tren)":["K07.1"],"can cheo (rang truoc); can cheo (rang sau)":["K07.2"],"can ho (rang truoc) can ho (rang sau)":["K07.2"],"khop can (qua muc): + sau + ngang + doc + chia":["K07.2"],"rang ket hoac rang ngam o vi tri bat thuong. loai tru rang ket hoac ngam khong co vi tri bat thuong (k01.-)":["K07.3"],"khop can lech do: + nuot bat thuong + tho duong mieng + tat can luoi, moi hoac ngon tay loai tru nghien rang (f45.8) nghien mai rang khong xac dinh (f45.8)":["K07.5"],"hoi chung phuc hop costen. loai tru: khop thai duong ham di dong do trat khop (s03.0), do gian day chang (s03.4)":["K07.6"],"lech khop thai duong ham loai tru: khop thai duong ham di dong do trat khop (s03.0), do gian day chang (s03.4)":["K07.6"],"ham ho. loai tru: khop thai duong ham di dong do trat khop (s03.0), do gian day chang (s03.4)":["K07.6"],"roi loan chuc nang dau khop thai duong ham loai tru: khop thai duong ham di dong do trat khop (s03.0), do gian day chang (s03.4)":["K07.6"],"nang: + thuoc rang + moc rang + dang nang + thuoc nuou + ben chan rang + tien phat":["K09.0"],"nang cua: + mui - moi (mui - o rang) + ong khau cai - mui (ong rang cua)":["K09.1"],"nang xuong ham + khong xac dinh + do phinh dong mach + do xuat huyet + do chan thuong loai tru + nang xuong ham tiem an (k10.0) + nang stafne (k10.0)":["K09.2"],"loi ran: + ham duoi + khau cai":["K10.0"],"u hat te bao khong lo khong xac dinh loai tru: u hat te bao khong lo ngoai bien":["K10.1"],"viem xuong o rang (viem o rang kho)":["K10.3"],"loi cau mot ben: + tang san + thieu san":["K10.8"],"viem tuyen nuoc bot loat tru: viem tuyen mang tai dich te (b26.-) sot do viem mang mach tuyen le va mang tai (heerfordt) (d86.8)":["K11.2"],"lo ro tuyen nuoc bot loai tru: lo do bam sinh cua tuyen nuoc bot (q38.4)":["K11.4"],"niem dich: + nang do tang tiet cua tuyen nuoc bot + nang u dich cua tuyen nuoc bot":["K11.6"],"benh ly tuyen nuoc bot khong xac dinh":["K11.9"],"viem mieng co loet (nhieu) (it)":["K12.0"],"viem mieng: + khong xac dinh + do rang gia + loet + bong nuoc":["K12.1"],"ap xe duoi ham loai tru ap xa cua: + quanh chan rang (k04.6 - k04.7) + quanh rang (k05.2) + quanh amidan (j36) + tuyen nuoc bot (k11.3) + luoi (k14.0)":["K12.2"],"viem niem mac (mieng) (mieng - hau): + khong xac dinh + do thuoc + do tia xa + do vi rut loai tru viem niem mac mieng (loet) cua ong tieu hoa (ngoai tru khoang mieng va mieng - hau) (k92.8)":["K12.3"],"viem moi: + khong xac dinh + mep + troc + tuyen loai tru: thieu vitamin b2 (e53.0) viem moi do benh ly lien quan phong xa (l55-l59)":["K13.0"],"dau moi loai tru: thieu vitamin b2 (e53.0)":["K13.0"],"nut mep loai tru: thieu vitamin b2 (e53.0)":["K13.0"],"choc mep loai tru: benh nam candida (b37.8) thieu vitamin b2 (e53.0)":["K13.0"],"hong san niem mac mieng bao gom luoi loai tru: bach san dang toc (k13.3)":["K13.2"],"phu trang niem mac mieng bao gom luoi loai tru: bach san dang toc (k13.3)":["K13.2"],"bach san sung hoa do thuoc la o vom mieng loai tru: bach san dang toc (k13.3)":["K13.2"],"vom mieng cua nguoi hut thuoc loai tru: bach san dang toc (k13.3)":["K13.2"],"tang san do kich thich cua niem mac mieng loai tru: tang san do kich thich o nguoi rung rang (tang san do rang gia) (k06.2)":["K13.6"],"ap xe luoi loai tru: viem luoi teo (k14.4)":["K14.0"],"loet (chan thuong) cua luoi loai tru: viem luoi teo (k14.4)":["K14.0"],"co khe luoi loai tru: luoi nut ne, bam sinh (q38.3)":["K14.5"],"co ranh luoi loai tru: luoi nut ne, bam sinh (q38.3)":["K14.5"],"co luong luoi loai tru: luoi nut ne, bam sinh (q38.3)":["K14.5"],"luoi dau":["K14.6"],"rang nhiem flour":["K00.3"],"lom dom men":["K00.3"],"duc men khong do flour":["K00.3"],"loan san rang khu tru":["K00.4"],"rang turner":["K00.4"],"viem quanh than rang cap tinh":["K05.2"],"u hat te bao khong lo khong xac dinh":["K10.1"],"nang khac o vung mieng, khong phan loai muc khac":["K09.8"],"nang cua vung mieng, khong xac dinh":["K09.9"],"benh khac va/hoac khong xac dinh cua tuy va/hoac mo quanh chop rang":["K04.9"],"hinh thanh mo cung bat thuong trong tuy":["K04.3"],"phi dai loi [nuou]":["K06.1"],"roi loan cua rang va/hoac cau truc nang do, khong xac dinh":["K08.9"],"benh cua xuong ham, khong xac dinh":["K10.9"],"qua san xi mang rang":["K03.4"],"benh cua tuyen nuoc bot, khong xac dinh":["K11.9"],"viem quanh rang [nha chu] man tinh":["K05.3"],"roi loan o loi [nuou] va/hoac song ham da mat rang, khong xac dinh":["K06.9"],"benh ly xac dinh khac cua loi [nuou] va/hoac song ham da mat rang":["K06.8"],"sau xi mang rang":["K02.2"],"gay rang, gay ho":["S02.51"],"viem niem mac mieng (loet)":["K12.3"],"bat thuong rang mat, khong xac dinh":["K07.9"],"sau rang, khong xac dinh":["K02.9"],"roi loan phat trien rang, khong xac dinh":["K00.9"],"khop can lech, khong xac dinh":["K07.4"],"teo song ham da mat rang":["K08.2"],"tut loi [nuou]":["K06.0"],"ton thuong loi [nuou] rang va/hoac song ham da mat rang lien quan chan thuong":["K06.2"],"trang thai khac cua viem mieng":["K12.1"],"viem quanh rang [nha chu] cap tinh":["K05.2"],"viem mo te bao va/hoac ap xe cua mieng":["K12.2"],"benh mo cung cua rang, khong xac dinh":["K03.9"],"loet mieng tai phat":["K12.0"],"mon rang qua muc":["K03.0"],"benh cua luoi, khong xac dinh":["K14.9"],"viem o rang cua xuong ham":["K10.3"],"viem quanh chop rang cap tinh co nguon goc tu tuy rang":["K04.4"],"benh mo cung xac dinh khac cua rang":["K03.8"],"benh quanh rang [nha chu], khong xac dinh":["K05.6"],"tat khong rang bam sinh":["K00.0"],"benh quanh rang [nha chu] khac":["K05.5"],"roi loan xac dinh khac cua rang va/hoac cau truc nang do":["K08.8"],"u hat va/hoac ton thuong dang u hat cua niem mac mieng":["K13.4"],"roi loan di truyen cau truc rang, khong phan loai muc khac":["K00.5"],"bat thuong rang mat khac":["K07.8"],"nang nhay cua tuyen nuoc bot":["K11.6"],"luoi nut":["K14.5"],"viem loi [nuou] man tinh":["K05.1"],"bat thuong kich thuoc va/hoac hinh dang rang":["K00.2"],"bat thuong vi tri rang mat":["K07.3"],"viem luoi giua hinh tram":["K14.2"],"tat can moi va/hoac tat can ma":["K13.1"],"gay rang, gay kin":["S02.50"],"viem loi [nuou] cap tinh":["K05.0"],"thoai hoa quanh rang [nha chu]":["K05.4"],"mat rang do tai nan, do nho rang hoac do benh nha chu khu tru":["K08.1"],"bach san dang toc o mieng":["K13.3"],"ton thuong khac va/hoac khong xac dinh cua niem mac mieng":["K13.7"],"bach san [mang trang] va/hoac thay doi cua niem mac mieng, bao gom ca luoi":["K13.2"],"bong troc rang do nguyen nhan he thong":["K08.0"]};
+const excelTerms={};
+for(const [label,codes] of Object.entries(excelLookup)){
+ for(const code of codes)excelTerms[code]=(excelTerms[code]||'')+' '+label
+}
+const choices=catalog.flatMap(c=>[c,...(variants[c.code]||[]).map((name,i)=>({...c,name,key:c.code+'~'+(i+1)}))]);
+const choiceKey=dx=>dx.key||dx.code;
+const choiceIndex=new Map(choices.map(c=>[choiceKey(c),c]));
+const C={caries:'#ef454b',wear:'#e27a19',missing:'#7a879d',pulpitis:'#dc3e75',general:'#536380',inlay:'#2084e7',porcelain:'#6756df',bridge:'#6658f3',root:'#059f83',calculus:'#c9870c'};
+const example={inlay:'Inlay',porcelain:'Mão sứ kim loại',root:'Đã trám bít ống tủy',bridge:'Nhịp cầu răng',metal:'Mão kim loại toàn phần',missing:'Mất răng'};
+const source={
+ 13:[['porcelain','MB'],['root','RCF']],15:[['inlay','Inlay','O']],18:[['missing','Mất răng']],
+ 24:[['inlay','Inlay','O']],26:[['inlay','Inlay','O']],28:[['missing','Mất răng']],
+ 38:[['missing','Mất răng']],37:[['inlay','Inlay','O']],36:[['inlay','Inlay','OB']],
+ 48:[['missing','Mất răng']],47:[['metal','FMC'],['root','RCF']],46:[['bridge','Nhịp cầu']],45:[['metal','FMC'],['root','RCF']]
+};
+C.metal=C.bridge;
+const fromIllustration=Object.entries(source).flatMap(([t,items])=>items.map(([sym,short,areas=''])=>({tooth:+t,sym,short,name:example[sym],areas:[...areas],mode:areas?'area':'whole',ref:true})));
+const findCode=k=>choiceIndex.get(k);
+function existingDx(r){
+ if(!r.code)return;
+ if(r.mode==='mouth'&&!r.tooth)return {code:r.code,name:r.name,mode:'mouth',sym:r.sym};
+ return choices.find(c=>c.code===r.code&&c.name===r.name)||findCode(r.code)
+}
+const seed=[[16,'K04.0',[]],[16,'K02.1',['O','M']],[36,'K02.1',['B']]].map(([tooth,k,areas],i)=>({...findCode(k),id:String(i+1),tooth,areas,status:'Mới',date:'25/12/2026',note:'',extra:'',comp:''}));
+const storageKey='wisere.odontogram.demo.v2';
+let rows=seed.slice();
+try{let saved=JSON.parse(localStorage.getItem(storageKey));if(Array.isArray(saved)&&saved.every(x=>x&&typeof x.code==='string'&&Array.isArray(x.areas)))rows=saved}catch{}
+let page=2,paper=location.hash==='#mau',child=false,mixed=false,filter='',status='Tất cả trạng thái',focusReturn,editor=null;
+let draft=null;
+const preferredView={area:'flat',whole:'arch'};
+const chartEditing=()=>page===2&&!paper&&draft;
+const mixedTeeth=[55,54,53,52,51,61,62,63,64,65,85,84,83,82,81,71,72,73,74,75];
+function forTooth(t){return (paper?fromIllustration:rows).filter(r=>r.tooth===t)}
+function tone(r){return C[r.sym]||'#db4b50'}
+function summary(t){
+ const a=forTooth(t);
+ if(!a.length)return paper&&t<50?'Nguyên vẹn':'Chưa ghi nhận';
+ return a.map(r=>(r.short||r.name)+(r.areas.length?' ('+r.areas.join('')+')':'')).join(' · ');
+}
+const has=(a,s)=>a.some(r=>r.sym===s);
+const defs=`<defs>
+<linearGradient id="enamel" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#dce4ee"/><stop offset=".26" stop-color="#fff"/><stop offset=".65" stop-color="#fbfdff"/><stop offset="1" stop-color="#e0e8f1"/></linearGradient>
+<linearGradient id="dentin"><stop stop-color="#e2d9cc"/><stop offset=".38" stop-color="#fffdf5"/><stop offset=".78" stop-color="#f8f3e9"/><stop offset="1" stop-color="#ded6c8"/></linearGradient>
+<radialGradient id="occl"><stop stop-color="#e7edf4"/><stop offset=".68" stop-color="#fff"/><stop offset="1" stop-color="#e3ebf4"/></radialGradient>
+<linearGradient id="cap"><stop stop-color="#5145c6"/><stop offset=".44" stop-color="#a099f7"/><stop offset="1" stop-color="#5e51d7"/></linearGradient>
+<pattern id="porcelain" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#efeefe"/><circle cx="2.5" cy="2.5" r="1.1" fill="#6658f3"/></pattern>
+</defs>`;
+const edge='#667893',line='#98a7bc';
+function path(d,fill='none',stroke=edge,w=1.4,attr=''){return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${attr}/>`}
+function cross(side=false){
+ const h=side?19:12,w=side?11:12;
+ return path(`M-${w} -${h} L${w} ${h} M-${w} ${h} L${w} -${h}`,'none',C.missing,2.7)
+}
+const occlusal={
+ inc:['M-16 -8 Q-17 -15 -8 -16 Q0 -17 10 -15 Q17 -14 16 -7 C15 4 10 12 4 16 Q0 19 -5 15 C-12 10 -15 1 -16 -8Z','M-12 -7 Q-5 7 0 8 Q7 6 12 -7 M-9 -10 Q0 -12 9 -10 M-4 12Q0 10 4 12'],
+ can:['M-15 -2 Q-17 -10 -10 -14 Q0 -20 11 -13 Q18 -9 15 0 Q11 14 1 17 Q-6 19 -15 -2Z','M-10 -6 Q-4 -8 0 -11 Q5 -8 10 -6 M-11 -1Q-3 7 -1 11 L0 -7 M1 10 Q3 6 11 -2'],
+ pre:['M-15 -6 Q-15 -14 -5 -17 Q4 -20 12 -13 Q18 -8 14 0 Q16 10 9 14 Q1 20 -9 15 Q-16 11 -14 2Z','M-9 -5 L-6 0 Q-1 -3 6 0 L9 -5 M-9 6 L-6 0 M6 0 L9 5 M-6 11 Q0 8 6 11 M-7 -11Q0 -8 6 -12'],
+ mol:['M-16 0 Q-20 -11 -12 -15 Q-6 -19 1 -16 Q13 -19 16 -10 Q18 -4 16 1 Q19 12 9 16 Q2 18 -3 16 Q-15 18 -17 9Z','M-12 -6 Q-5 -1 -8 7 M-8 0 Q-3 2 0 -1 L7 1 Q7 -4 11 -7 M7 1 L11 7 M0 -1 Q-3 -7 0 -12 M0 -1 Q4 6 1 12 M-12 9 L-8 7 M-11 -10l3 2'],
+ low:['M-17 1 C-19 -11 -14 -17 -5 -16 Q1 -19 6 -16 Q19 -15 17 -2 Q18 9 13 13 Q9 18 1 16 Q-7 19 -13 14 Q-18 11 -17 1Z','M-12 -6 L-8 -1 L-11 6 M-8 -1 L-2 1 L5 -1 L10 2 M6 -10 L5 -1 M-5 -12 L-2 1 L-4 11 M10 2 L13 -4 M10 2 L9 7 M-4 7 L0 9']
+};
+function capsule(a){
+ return has(a,'porcelain')||has(a,'metal')||has(a,'bridge');
+}
+function condition(r){return !r.ref&&r.mode==='whole'}
+function occlusalView(t,a){
+ if(has(a,'missing'))return cross();
+ const kind=group(t),[d,ridge]=occlusal[kind==='mol'&&!upper(t)?'low':kind];
+ const cap=capsule(a),full=a.find(condition),broken=has(a,'fracture'),gone=has(a,'absent')||has(a,'impacted');
+ if(has(a,'rootonly')||has(a,'drysocket'))return `<ellipse rx="12" ry="10" fill="#ffede5" stroke="#e86358" stroke-width="2"/>`+path('M-5 1Q0 -6 5 1','none',C.caries,2);
+ let h=path(d,cap?'url(#cap)':gone?'#fff':full?'#fff2ef':'url(#occl)',cap?'#5342ce':full?tone(full):edge,full?2:1.35,gone?'stroke-dasharray="4 3"':'')+path(ridge,'none',cap?'#d4d2fa':line,1.1);
+ const parts={M:'M-7 -4Q-12 -7 -15 -6L-15 6Q-10 8 -6 4Z',D:'M6 -4 Q11 -7 15 -6L15 6 Q11 8 6 4Z',B:'M-6 -14Q0 -16 6 -14L4 -5 L-4 -5Z',P:'M-7 13Q0 17 7 13L4 5 L-4 5Z',O:'M-9 -4 Q-4 -7 -2 -4 Q1 -1 6 -5 C11 -5 12 2 8 4 L4 4 Q1 8 -3 4 Q-11 6 -9 -4Z',I:'M-11 -11Q0 -15 11 -11L10 -7Q0 -10 -10 -7Z'};
+ for(const item of a.filter(r=>r.areas.length)){
+  for(let k of item.areas){
+   const draw=parts[k==='Li'?'P':k==='La'?'B':k];
+   if(draw)h+=path(draw,tone(item),'none',0);
+   if(k==='C'||k==='R')h+=path('M-8 -13Q0 -17 8 -13','none',tone(item),3);
+  }
+ }
+ if(broken)h+=path('M-4 -15 L2 -2 -4 2 5 15','none',C.caries,2.4);
+ if(full&&!gone&&!broken)h+=`<circle cx="0" cy="0" r="3.5" fill="${tone(full)}"/>`;
+ return h
+}
+
+const lateral={
+ inc:['M-11 -26 C-10 -43 -8 -58 -3 -69 Q-1 -74 2 -71 Q9 -55 11 -26Z','M-10 -29 Q0 -34 10 -29 C14 -23 16 -12 15 -4 Q14 0 10 0 L-12 0 Q-16 0 -15 -5 Q-15 -22 -10 -29Z','M-11 -20 Q-13 -10 -10 -5 M10 -20Q12 -11 10 -6','M0 -68Q-2 -42 0 -21'],
+ can:['M-12 -22 Q-9 -52 2 -77 Q6 -81 7 -74 L11 -24Z','M-11 -28 Q0 -34 10 -28 Q17 -18 14 -8 L3 -1 Q0 2 -4 -1 L-14 -9 Q-16 -19 -11 -28Z','M-11 -12 L0 -6 L10 -12 M0 -24V-8','M4 -73Q0 -44 0 -19'],
+ pre:['M-12 -21 Q-12 -57 -4 -71 Q0 -76 3 -62 Q8 -55 12 -25Z','M-11 -25 Q-1 -29 11 -25 Q18 -17 15 -8 Q12 0 6 -2 Q2 2 -3 -1 Q-12 0 -15 -10 Q-16 -20 -11 -25Z','M-10 -7 Q-4 -11 0 -5 Q6 -11 11 -7 M0 -5 L1 -14','M-2 -66 Q-4 -39 0 -18'],
+ mol:['M-14 -20 C-15 -31 -20 -65 -12 -63 Q-9 -63 -5 -39 Q-3 -64 1 -70 Q5 -73 6 -63 L7 -39 Q12 -67 16 -63 Q19 -60 14 -23Z','M-14 -24 Q-2 -29 14 -24 Q20 -19 17 -9 Q15 -1 8 -3 Q3 1 -2 -2 Q-9 1 -15 -5 Q-21 -13 -14 -24Z','M-14 -8Q-9 -13 -5 -7 Q0 -11 6 -7 Q10 -11 13 -8M-5 -7L-6 -17 M6 -7L7 -16','M-13 -59 L-9 -27 L0 -17 L2 -63 M0 -17 L10 -29 L15 -58'],
+ low:['M-14 -22 Q-20 -64 -10 -66 Q-6 -67 -5 -52 Q-2 -29 2 -36 Q6 -46 10 -61 Q14 -67 16 -60 Q16 -36 13 -21Z','M-15 -23 Q0 -28 14 -23 Q20 -17 16 -7 Q12 -1 6 -3 Q0 1 -4 -2 Q-11 1 -16 -5 Q-21 -15 -15 -23Z','M-14 -9 Q-9 -12 -5 -7Q-1 -12 4 -7 Q10 -12 14 -8 M-5 -7L-5 -15M4 -7L5 -15','M-10 -60 L-8 -24 L0 -17 L8 -25 L13 -57']
+};
+function sideView(t,a){
+ const type=group(t),[root,crown,edgeDetail,canal]=lateral[type==='mol'&&!upper(t)?'low':type];
+ if(has(a,'missing'))return `<g transform="translate(0,-30)">${cross(true)}</g>`;
+ const pontic=has(a,'bridge'),full=a.find(condition),cap=capsule(a),end=has(a,'root')||has(a,'pulpitis'),gone=has(a,'absent')||has(a,'impacted');
+ let h=path(root,'url(#dentin)',edge,1.4,gone?'stroke-dasharray="4 3"':'');
+ if(type==='pre'&&upper(t)&&t%10===4)h+=path('M2 -37Q6 -65 11 -66Q15 -66 10 -34','url(#dentin)',edge,1.3);
+ if(pontic)h=`<g transform="translate(0,-49) scale(.74)">${cross()}</g>`;
+ if(has(a,'rootonly'))return h+path('M-10 -26H10','none',C.caries,3);
+ if(has(a,'drysocket'))return path('M-12 -27Q0 -40 12 -27','none','#f84948',4);
+ const fill=cap?(has(a,'porcelain')?'url(#porcelain)':'url(#cap)'):full&&!end?'#ffe4df':'url(#enamel)';
+ h+=path(crown,fill,cap?'#5447c5':full&&!end?tone(full):edge,1.45,gone?'stroke-dasharray="4 3"':'')+path(edgeDetail,'none',cap?'#b1a8f5':line,1.08);
+ if(end){let col=has(a,'root')?C.root:C.pulpitis;
+ h+=path(canal,'none',col,2.6)+path('M-5 -23 Q0 -27 5 -23 L6 -15 Q0 -19 -6 -15Z',col,'none',0)}
+ if(has(a,'apex')||has(a,'cyst'))h+=`<ellipse cy="-65" rx="10" ry="7" stroke="#e54352" fill="#f8494844" stroke-width="2.4"/>`;
+ if(has(a,'fracture'))h+=path('M-5 -27L2 -16L-2 -12L5 -2','none','#f84948',2.4);
+ if(['gingivitis','perio','recession','calculus'].some(s=>has(a,s)))h+=path('M-11 -25 Q0 -30 11 -25','none',tone(full),4);
+ for(let r of a.filter(x=>x.areas.length)){
+ const s=r.areas,col=tone(r);
+ if(s.includes('O')||s.includes('I'))h+=path('M-8 -4 Q0 -1 8 -4','none',col,3.5);
+ if(s.includes('M'))h+=path('M-13 -17 Q-16 -11 -12 -6','none',col,4);
+ if(s.includes('D'))h+=path('M13 -17 Q16 -11 12 -6','none',col,4);
+ if(s.includes('B')||s.includes('La'))h+=path('M-7 -16 Q-2 -20 4 -17 Q10 -13 4 -8 Q-5 -4 -7 -16Z',col,'none',0);
+ if(s.includes('C'))h+=path('M-10 -25 Q0 -30 10 -25','none',col,4);
+ if(s.includes('R'))h+=path(root,col+'66',col,1.5);
+ }
+ return h
+}
+const positions=[[18.5,39,3,34],[52,45,20,30],[81,59,36,30],[104,82,54,30],[120.5,110,66,30],[133,144,75,37],[141,183,82,36],[145,221,86,34]];
+const babyPos=[[18.5,47,4,34],[51,56,25,30],[77,78,48,32],[96,110,68,36],[106,150,81,37]];
+function toothAttrs(t,a,side=false){
+ return `class="tooth" data-t="${t}" role="button" ${side?'tabindex="-1"':'tabindex="0"'} aria-label="Răng ${t}, ${archName(t)}. ${esc(summary(t))}"`
+}
+function drawArch(t){
+ let a=forTooth(t),p=t%10-1,small=mixed&&t>50;
+ const [x0,y0,deg,size]=(t>50?babyPos:positions)[p];
+ const sign=right(t)?-1:1,up=upper(t)?1:-1,scale=small?.7:t>50?1.16:1;
+ const x=290+sign*x0*scale,y=(up===1?0:624)+up*(y0*scale+(small?72:0));
+ const angle=deg*sign*up,rad=deg*Math.PI/180,dx=sign*Math.sin(rad)*(small?20:30),dy=-up*Math.cos(rad)*(small?19:29);
+ const rot=has(a,'tilted')?14:0;
+ return `<g ${toothAttrs(t,a)} transform="translate(${x} ${y})">
+ <g transform="rotate(${angle+rot}) scale(${sign*size/35*scale} ${up*scale})">
+ <ellipse class="halo" rx="21" ry="22"/><rect x="-18" y="-18" width="36" height="36" fill="transparent"/>
+ ${chartEditing()&&draft.dx.mode==='area'?archFaces(t,a):occlusalView(t,a)}</g>
+ <text class="fdi" x="${dx}" y="${dy}" style="${small?'font-size:11px':a.length?'fill:'+tone(a[0])+';font-weight:700':''}">${t}</text></g>`
+}
+function drawSide(ts){
+ const widths=child?[36,32,34,40,39]:[34,28,31,31,32,41,39,36];
+ return ts.map(t=>{
+  const i=t%10-1,w=widths[i],x=290+(right(t)?-1:1)*(widths.slice(0,i).reduce((a,b)=>a+b,0)+w/2);
+  const a=forTooth(t),sy=upper(t)?1:-1, sx=right(t)?-1:1;
+  const scale=(w-2)/(group(t)==='mol'?36:31);
+  return `<g ${toothAttrs(t,a,true)} transform="translate(${x} ${312-3*sy}) scale(${sx} ${sy})">
+  <rect class="halo" x="${-w/2}" y="-74" width="${w}" height="76" rx="8"/>
+  <rect x="${-w/2}" y="-74" width="${w}" height="76" fill="transparent"/>
+  <g transform="scale(${scale} ${(.90-(i===1||i===7?.07:0))}) rotate(${has(a,'tilted')?-12:0})">${sideView(t,a)}</g>${chartEditing()&&draft.dx.mode==='area'?sideFaces(t,w):''}</g>`
+ }).join('')
+}
+function drawing(){
+ const ts=arches().flat();
+ const extra=mixed?mixedTeeth:[];
+ return `<svg viewBox="0 0 580 624" role="group" aria-label="Hai cung răng và hình nhìn ngang theo phía người bệnh">${defs}
+ <path stroke="#ced8e7" stroke-dasharray="4 5" d="M290 66V${mixed?183:124} M290 ${mixed?215:166}V${mixed?409:458} M290 ${mixed?442:500}V558 M6 312H574"/>
+ <text class="jaw-label" x="290" y="${mixed?205:151}">HÀM TRÊN</text>
+ <text class="jaw-label" x="290" y="${mixed?429:485}">HÀM DƯỚI</text>
+ ${[...ts,...extra].map(drawArch).join('')}${drawSide(ts)}
+ ${paper&&!child?'<g pointer-events="none">'+path('M69 326 Q112 319 154 326','none','#6658f3',6)+'</g>':''}</svg>`
+}
+
+function trow(t){
+ const list=forTooth(t),hasData=list.length>0,bridge=paper&&[45,46,47].includes(t);
+ const label=summary(t),region=list.filter(x=>x.areas.length).map(x=>x.areas.join('')).join(' · ');
+ const name=paper?(t===13?'Mão sứ kim loại · Điều trị tủy':bridge?(t===46?'Nhịp cầu':'Mão kim loại · Điều trị tủy'):list[0]?.short||label):list.map(x=>x.name).join(' · ')||label;
+ let meta=paper?(bridge?'Cầu 45–47':t===13?'MB, RCF':region):region;
+ return `<button class="trow ${hasData?'special':''}" data-t="${t}" style="--tone:${hasData?tone(list[0]):'#8491a6'}" aria-label="Răng ${t}. ${esc(label)}"><b>${t}</b><span class="summary">${hasData?'<i class="flag"></i>':''}<span class="txt">${!paper&&list.length>1?list.map(r=>`<span style="--tone:${tone(r)}">${esc(r.name)}${r.areas.length?' ('+esc(r.areas.join(''))+')':''}</span>`).join(' · '):esc(name)}</span></span><span class="more">${!paper&&list.length>1?'':esc(meta)}</span></button>`
+}
+function quadTable(n){
+ const quad=quadrant(n),title=archName(quad[0]);
+ return `<section class="quad"><div class="quad-title">${ic('tooth')}${title}<span class="quad-id">${child?'Răng sữa':mixed?'Hỗn hợp':'Vùng '+n}</span></div>
+ ${quad.map(trow).join('')}${mixed?`<div class="mini-teeth">${(n>2?[5,4,3,2,1]:[1,2,3,4,5]).map(i=>i+10*(n+4)).map(t=>`<button data-t="${t}" class="${forTooth(t).length?'marked':''}">${t}</button>`).join('')}</div>`:''}</section>`
+}
+function stack(r){return `<div class="side-stack">${quadTable(r?1:2)}<div class="side-label">${r?ic('back'):''}Bên ${r?'phải':'trái'} người bệnh ${r?'':ic('next')}</div>${quadTable(r?4:3)}</div>`}
+const chip=(color,name)=>`<span><i class="swatch" style="--tone:${color}"></i>${name}</span>`;
+function otherFindings(){
+ const general=rows.filter(r=>!r.tooth);
+ return general.length?`<div class="flex wrap card other-findings"><strong>Chẩn đoán khác</strong>${general.map(r=>`<button class="tag" data-act="edit:${r.id}">${esc(r.name)} · ${esc(r.site)}</button>`).join('')}</div>`:''
+}
+function chart(){
+ return `<section class="chart-card card"><div class="chart-layout">${stack(true)}<div class="drawing">${drawing()}</div>${stack(false)}</div>
+ ${chartEditing()?editLegend():`<div class="chart-foot"><div class="legend">${paper?chip(C.inlay,'Inlay')+chip(C.bridge,'Mão / cầu răng')+chip(C.root,'Đã điều trị tủy'):chip(C.caries,'Tổn thương')+chip(C.pulpitis,'Bệnh tủy')+chip(C.wear,'Mòn răng')+chip(C.calculus,'Cao răng')}<span style="color:#66778f">${ic('x')}Mất răng</span></div><div class="flex" id="hint">${ic('info')}Chọn răng để xem hoặc nhập chẩn đoán</div></div>`}</section>`
+}
+function dropdown(id,options,value){
+ return `<div class="ws-select" id="${id}"><button class="input__select-md" data-act="select:${id}" aria-haspopup="listbox" aria-expanded="false"><span>${esc(value)}</span>${ic('down')}</button><div class="menu" role="listbox" hidden>${options.map(s=>`<button role="option" aria-selected="${value===s}" class="ant-select-item-option" data-act="option:${id}:${s}">${s}${value===s?ic('check'):''}</button>`).join('')}</div></div>`
+}
+function scopeCatalog(){
+ showPanel('Danh mục chẩn đoán',`<div class="find">${ic('search')}<input class="input__text-md" type="search" placeholder="Tìm tên bệnh hoặc mã ICD-10" id="catalog-filter" aria-label="Tra danh mục"></div>
+ <div class="flex wrap" id="scopes" style="margin:1.6rem 0"></div><div id="catalog-content"></div>`,btn('dismiss','','Đóng'),true);
+ let mode='';
+ function refresh(){
+ const term=norm($('#catalog-filter').value);
+ const results=lookupDiagnoses(term),list=results.filter(c=>!mode||c.mode===mode);
+ $('#scopes').innerHTML=['','area','whole'].map(m=>{
+  const count=new Set(results.filter(c=>!m||c.mode===m).map(c=>c.code)).size;
+  return `<button class="scope ${m===mode?'picked':''}" data-scope="${m}" aria-pressed="${m===mode}">${modes[m]||'Tất cả'} (${count} mã)</button>`
+ }).join('');
+ $('#catalog-content').innerHTML=list.length?`<div class="muted small">${list.length} lựa chọn · Chọn bệnh rồi đánh dấu răng trên sơ đồ.</div>`+list.map(c=>`<button class="catalog-line" data-act="use:${choiceKey(c)}"><b>${c.code}</b><span>${esc(c.name)}</span><small>${modes[c.mode]}</small>${ic('next')}</button>`).join(''):emptyDiagnosis(term);
+ }
+ $('#scopes').onclick=ev=>{if(ev.target.matches('[data-scope]')){mode=ev.target.dataset.scope;refresh()}};
+ $('#catalog-filter').oninput=refresh;refresh()
+}
+function history(){
+ return `<section class="history card" id="history"><div class="cell-head flex"><h3>Lịch sử chẩn đoán (<span id="num">${rows.length}</span>)</h3>
+ <div class="find push">${ic('search')}<input class="input__text-md" type="search" placeholder="Tìm số răng, tên bệnh, mã ICD" aria-label="Tìm lịch sử" id="filter" value="${esc(filter)}"></div>
+ ${dropdown('status',['Tất cả trạng thái','Mới','Lên kế hoạch','Đang thực hiện','Hoàn tất'],status)}</div>
+ <div class="scroll"><table><thead><tr>${['Răng/hàm','Vùng','Bệnh chính','Bệnh kèm theo','Biến chứng','Trạng thái','Chú thích','Ngày tạo',''].map(t=>`<th>${t}</th>`).join('')}</tr></thead>
+ <tbody id="records"></tbody></table></div></section>`
+}
+function drawHistory(){
+ const result=rows.filter(r=>(status==='Tất cả trạng thái'||r.status===status)&&norm([r.tooth,r.code,r.name,r.site,r.note,r.extra,r.comp,r.areas.join('')].join(' ')).includes(norm(filter)));
+ $('#num').textContent=result.length;
+ $('#records').innerHTML=result.map(r=>`<tr><td>${r.tooth?`<button data-t="${r.tooth}" class="link">${r.tooth}</button>`:esc(r.site)}</td><td>${r.areas.join(' ')||'—'}</td><td><b>${esc(r.name)}</b> · ${r.code}</td><td>${esc(r.extra)||'—'}</td><td>${esc(r.comp)||'—'}</td><td><span class="tag status">${esc(r.status)}</span></td><td>${esc(r.note)||'—'}</td><td>${esc(r.date)}</td><td><div class="cell-actions">${r.status==='Mới'&&!r.linked?iconBtn('edit:'+r.id,'edit','Chỉnh sửa')+iconBtn('remove:'+r.id,'trash','Xóa bản ghi trong bản mẫu'):ic('lock')}</div></td></tr>`).join('')||`<tr><td class="empty" colspan="9">${rows.length?'Không tìm thấy chẩn đoán phù hợp':'Chưa có chẩn đoán trong đợt này'}</td></tr>`
+}
+/* Vùng cục bộ của cung răng được xoay và lật cùng răng. */
+function archFaces(t,records,prefix='face'){
+ const kind=group(t),d=occlusal[kind==='mol'&&!upper(t)?'low':kind][0];
+ const areas=faceCodes(t),shapes=['M-20 -20H20L6 -6H-6Z','M-20 -20V20L-6 6V-6Z','M-20 20H20L6 6H-6Z','M20 -20V20L6 6V-6Z','M-6 -6H6V6H-6Z'];
+ return `<clipPath id="${prefix}-${t}"><path d="${d}"/></clipPath><g clip-path="url(#${prefix}-${t})">${shapes.map((p,i)=>`<path class="face ${records.some(r=>r.areas.includes(areas[i]))?'prior':''}" data-zone="${areas[i]}" d="${p}"/>`).join('')}</g>${path(d,'none',edge,1.25,'pointer-events="none"')}`
+}
+function sideFaces(t,w){
+ return [['R',-73,40],['C',-33,13],[zones(t)[0],-20,20]].map(([k,y,h])=>`<rect data-zone="${k}" x="${1-w/2}" y="${y}" width="${w-2}" height="${h}" rx="3" class="side-face"/>`).join('')
+}
+function pointHint(){
+ return draft.dx.mode==='area'?(draft.view==='arch'?'Chọn cổ và chân răng ở hình nhìn ngang':'Bấm vào vùng trên răng để chọn hoặc bỏ chọn'):'Bấm lại vào răng để bỏ chọn'
+}
+function editLegend(){
+ const area=draft.dx.mode==='area';
+ return `<div class="chart-foot"><div class="legend">${chip(area?'#f84948':'#6658f3',area?'Vùng đang chọn':'Răng đang chọn')}${area?chip('#cfd9e8','Vùng đã ghi nhận'):''}</div><div id="point-hint" class="muted">${pointHint()}</div></div>`
+}
+function faceLayout(t){
+ const [b,m,l,d,o]=faceCodes(t);
+ return [[upper(t)?b:l,'M6 6H114L84 39H36Z',60,22],[upper(t)?l:b,'M6 114H114L84 81H36Z',60,98],[right(t)?d:m,'M6 6V114L36 81V39Z',21,60],[right(t)?m:d,'M114 6V114L84 81V39Z',99,60],[o,'M36 39H84V81H36Z',60,60]]
+}
+function flatTooth(t){
+ const records=forTooth(t),up=upper(t),area=draft.dx.mode==='area';
+ const face=(k,d,x,y)=>`<g data-zone="${k}" class="pad ${records.some(r=>r.areas.includes(k))?'prior':''}" role="button" aria-label="Răng ${t} · ${areaNames[k]}" aria-pressed="false"><path d="${d}"/><text x="${x}" y="${y}">${k}</text></g>`;
+ const kind=group(t),root=lateral[kind==='mol'&&!up?'low':kind][0];
+ const teeth=`<g transform="translate(30 ${up?82:68}) scale(${right(t)?-1:1} ${up?1:-1})">${area?path(root,'url(#dentin)',edge,1.4):sideView(t,records)}</g>`;
+ const pad=area?`<g class="root-pad" transform="translate(0 ${up?0:150}) scale(1 ${up?1:-1})">
+ <rect x="4" y="3" width="52" height="49" rx="5" class="side-face ${records.some(r=>r.areas.includes('R'))?'prior':''}" data-zone="R" role="button" aria-label="Răng ${t} · Chân răng" aria-pressed="false"/>
+ <rect x="4" y="52" width="52" height="17" rx="4" class="side-face band ${records.some(r=>r.areas.includes('C'))?'prior':''}" data-zone="C" role="button" aria-label="Răng ${t} · Cổ răng" aria-pressed="false"/></g>
+ <text class="root-label" x="30" y="${up?29:121}">R</text><text class="root-label" x="30" y="${up?60.5:89.5}">C</text>
+ <g transform="translate(0 ${up?71:19}) scale(.5)">${faceLayout(t).map(([k,p,x,y])=>face(k,p,x,y)).join('')}</g>`:
+ `<g transform="translate(30 ${up?106:44}) scale(${right(t)?-1.28:1.28} ${up?1.28:-1.28})">${occlusalView(t,records)}</g>`;
+ return `<g ${toothAttrs(t,records)} transform="translate(${flatOffset(t)} 0)">
+ <rect class="halo" x="1" y="1" width="58" height="148" rx="6"/><rect width="60" height="150" fill="transparent"/>
+ ${teeth}${pad}<text class="fdi" x="30" y="${up?140:10}">${t}</text>
+ </g>`
+}
+function flatOffset(t){
+ const mid=child?5:8;
+ return (mid+(right(t)?-(t%10):t%10-1))*60+(right(t)?0:16);
+}
+function flatChart(){
+ const [top,bottom]=arches(),width=top.length*60+16;
+ function row(ts){
+  return `<svg class="flat-row" viewBox="0 0 ${width} 150" role="group" aria-label="Hàm ${upper(ts[0])?'trên':'dưới'} · Răng ${ts[0]>50?'sữa':'vĩnh viễn'}"><path stroke="#b9c5d5" stroke-dasharray="4 4" d="M${width/2} 0V150"/>${ts.map(flatTooth).join('')}</svg>`
+ }
+ return `<section class="chart-card card flat-card">
+ <svg width="0" height="0" aria-hidden="true">${defs}</svg>
+ <div class="flat-scroll"><div class="flat-body ${child?'baby':''}">
+ <div class="jaw-strip"><span>Hàm trên</span></div>
+ ${row(top)}${mixed?row(mixedTeeth.slice(0,10)):''}
+ <div class="sides flex">${ic('back')} Bên phải người bệnh <span></span> Bên trái người bệnh ${ic('next')}</div>
+ ${mixed?row(mixedTeeth.slice(10)):''}${row(bottom)}
+ <div class="jaw-strip"><span>Hàm dưới</span></div></div></div>
+ ${editLegend()}</section>`
+}
+/* Danh sách bệnh và bản nháp dùng chung cho hai kiểu sơ đồ. */
+const groups={
+ K00:'Rối loạn phát triển và mọc răng',K01:'Răng ngầm và răng mọc kẹt',K02:'Sâu răng',K03:'Bệnh mô cứng của răng',K04:'Bệnh tủy và mô quanh chóp',K05:'Viêm lợi và bệnh quanh răng',K06:'Bệnh lợi và sống hàm',K07:'Bất thường răng mặt',K08:'Bệnh khác của răng',K09:'Nang vùng miệng',K10:'Bệnh xương hàm',K11:'Bệnh tuyến nước bọt',K12:'Viêm miệng',K13:'Bệnh môi và niêm mạc miệng',K14:'Bệnh lưỡi',S02:'Gãy răng',S03:'Trật khớp răng',Q38:'Dị tật lưỡi',T85:'Biến chứng thiết bị',Z01:'Khám răng',Z48:'Chăm sóc sau phẫu thuật'
+};
+function draftPanel(){
+ const {dx,note}=draft,area=dx.mode==='area';
+ return `<aside class="card diagnoses draft-panel"><div class="dx-head">
+ <div class="flex between"><span class="tag">${dx.code} · ${modes[dx.mode]}</span><button class="link" data-act="change-dx">Đổi bệnh</button></div>
+ <h4>${esc(dx.name)}</h4><p class="muted">${area?'Bấm một hoặc nhiều vùng trên từng răng.':'Bấm một hoặc nhiều răng trên sơ đồ, hoặc chọn nhanh theo hàm.'}</p></div>
+ <div class="draft-body">
+ ${area?'<div id="focus-zones"></div>':`<div class="jaw-pick flex wrap">${['Hàm trên','Hàm dưới','Hai hàm'].map((s,i)=>`<button class="btn btn-sm" data-act="jaw:${i}">${s}</button>`).join('')}</div>`}
+ <div class="flex between"><b id="picked-count" aria-live="polite"></b><button id="unpick" class="link" data-act="unpick">Bỏ chọn tất cả</button></div>
+ <div id="picked"></div>
+ </div>
+ <div class="draft-note"><label for="dx-note">Chú thích</label>
+ <input class="input__text-md" id="dx-note" maxlength="250" placeholder="Áp dụng cho các răng đã chọn" value="${esc(note)}"></div>
+ </aside>`
+}
+function focusZones(){
+ const t=draft.active,s=draft.selected.get(t)||[];
+ const z=t?zones(t):['B','M','P','D','O','C','R'];
+ return `<div class="flex between"><b>${t?'Vùng răng '+t:'Ký hiệu vùng răng'}</b>${t?`<span class="muted small">${upper(t)?'Hàm trên':'Hàm dưới'}</span>`:''}</div>
+ <div class="zone-keys">${[0,1,2,3,4,5,6].map(i=>{
+ const k=z[i],caption=t?areaNames[k]:['Má / môi','Mặt gần','Vòm / lưỡi','Mặt xa','Nhai / cắn','Cổ răng','Chân răng'][i];
+ return `<button data-act="face:${k}" ${t?`aria-pressed="${s.includes(k)}"`:'disabled'}><b>${t?k:['B/La','M','P/Li','D','O/I','C','R'][i]}</b>${caption}</button>`
+ }).join('')}</div>`
+}
+function beginDx(code){
+ const dx=findCode(code);
+ if(!dx)return;
+ if(page!==2||dx.mode==='mouth'){edit();run('pick:'+code);if(dx.mode==='mouth')$('#site').focus();return}
+ closePanel();
+ draft={dx,selected:new Map(),active:0,note:'',view:preferredView[dx.mode]};
+ render();$('#content').scrollTop=0
+}
+function endDx(){
+ draft=null;render();$('#content').scrollTop=0
+}
+function refreshDraft(){
+ const {selected,dx,active}=draft,area=dx.mode==='area';
+ const size=selected.size;
+ for(const el of $$('.chart-card [data-t]')){
+  const t=+el.dataset.t,picked=selected.has(t),s=selected.get(t)||[];
+  el.classList.toggle('in-draft',picked);
+  el.classList.toggle('current-tooth',area&&t===active);
+  el.setAttribute('aria-pressed',String(picked));
+  el.querySelectorAll('[data-zone]').forEach(p=>p.setAttribute('aria-pressed',String(s.includes(p.dataset.zone))));
+  if(el.matches('.trow')){
+   let mark=el.querySelector('.pending');
+   if(!picked){mark?.remove();continue}
+   if(!mark){mark=document.createElement('span');mark.className='pending';el.appendChild(mark)}
+   mark.textContent=area?s.join(' '):'✓'
+  }
+ }
+ const confirm=$('#commit-dx');
+ confirm.disabled=!size;
+ confirm.innerHTML=ic('check')+'Xác nhận'+(size?' ('+size+')':'');
+ $('#picked-count').textContent=`Đã chọn ${size} răng`;
+ $('#unpick').hidden=!size;
+ if(area)$('#focus-zones').innerHTML=focusZones();
+ $('#picked').innerHTML=[...selected].map(([t,s])=>`<span class="picked-entry ${area&&active===t?'now':''}"><button data-act="focus-tooth:${t}" title="Xem răng ${t}"><b>${t}</b>${area?' · '+s.join(' '):''}</button>${iconBtn('unpick:'+t,'x','Bỏ răng '+t)}</span>`).join('')||'<p class="muted small">Chưa chọn răng nào</p>';
+ const current=$('#picked .now');
+ if(current){
+  const box=innerWidth<=700?$('#picked'):$('.draft-body');
+  const pos=current.getBoundingClientRect(),frame=box.getBoundingClientRect();
+  if(pos.bottom>frame.bottom)box.scrollTop+=pos.bottom-frame.bottom+4;
+  else if(pos.top<frame.top)box.scrollTop-=frame.top-pos.top+4
+ }
+}
+function markTooth(t,k){
+ const {selected,dx}=draft;
+ draft.active=t;
+ if(dx.mode==='whole'){
+  if(selected.has(t))selected.delete(t);else selected.set(t,[])
+ }else if(k&&zones(t).includes(k)){
+  const s=selected.get(t)||[];
+  const next=s.includes(k)?s.filter(v=>v!==k):s.concat(k);
+  if(next.length)selected.set(t,next);else selected.delete(t)
+ }
+ refreshDraft()
+}
+function activateTooth(el,zone){
+ const t=+el.dataset.t;
+ if(!chartEditing()||!el.closest('.chart-card'))return toothDetail(t);
+ markTooth(t,zone);
+ if(!zone&&draft.dx.mode==='area'){
+  const first=$('#focus-zones button');first?.focus({preventScroll:true});
+  if(innerWidth<=700)first?.scrollIntoView({block:'center'})
+ }
+}
+function commitDx(){
+ if(!draft?.selected.size)return;
+ const {dx,selected,note}=draft,stamp=Date.now(),date=new Intl.DateTimeFormat('en-GB').format(new Date());
+ const add=Array.from(selected,([tooth,areas])=>({...dx,id:stamp+'-'+tooth,tooth,areas:areas.slice(),site:'',extra:'',comp:'',note:note.trim(),date,status:'Mới'}));
+ if(!mixed&&add.some(r=>(r.tooth>50)!==child)){mixed=true;child=false}
+ draft=null;
+ persist([...add,...rows],'Đã lưu chẩn đoán cho '+add.length+' răng');
+ $('#content').scrollTop=0
+}
+function render(){
+ header();$('#tip').hidden=true;
+ const actions=chartEditing()?`<div class="seg views">${[['arch','Cung răng'],['flat',mixed?'Theo hàng':'Hai hàng']].map(([key,label])=>`<button data-act="view:${key}" aria-pressed="${draft.view===key}">${label}</button>`).join('')}</div>
+ <div class="push actions flex">${btn('cancel-dx','','Hủy')}<button class="btn primary" id="commit-dx" data-act="commit-dx" disabled>Xác nhận</button></div>`:'';
+ const src=paper?'Mẫu hình vẽ':'Đợt 1';
+ const toolbar=`<div class="tools flex ${actions?'picking':''}"><h2>Sơ đồ răng</h2><span class="tag ${paper?'demo':''}">${src}</span>
+ ${paper?'':`<div class="seg">${['Răng vĩnh viễn','Răng sữa','Hỗn hợp'].map((s,i)=>`<button data-act="dent:${i}" aria-pressed="${(mixed?2:child?1:0)===i}">${s}</button>`).join('')}</div>`}
+  ${actions||`<div class="push actions flex">
+ ${paper?btn('legend','info','Ký hiệu','light'):btn('paper','tooth','Mẫu hình vẽ','light')}
+ ${paper?'':btn('codes','grid','Danh mục bệnh','light')+btn('history','history','Lịch sử','light')}
+ <button class="btn light" data-act="print" title="In sơ đồ" aria-label="In sơ đồ">${ic('print')}</button>
+ ${paper?btn('live','chart','Bệnh án · Đợt 1','primary'):''}</div>`}</div>`;
+ const content=$('#content');
+ content.classList.toggle('chart-page',page===2);
+ if(page===0){
+  content.innerHTML=`<div class="tools flex"><h2>Thông tin chung</h2>${btn('live','tooth','Xem sơ đồ răng','primary push')}</div><section class="history card" style="margin-top:0"><div class="inline-fields"><div><p class="muted">Mã hồ sơ</p><h4>KH0001</h4></div><div><p class="muted">Khách hàng</p><h4>Khách hàng mẫu</h4></div></div></section>`
+ }else if(page===1){
+  content.innerHTML=`<div class="tools flex"><h2>Bệnh án</h2><span class="tag">Đợt 1</span>${btn('live','tooth','Xem sơ đồ răng','light push')}${btn('new','plus','Thêm chẩn đoán','primary')}</div>${history()}`;
+ }else {
+  const current=chartEditing();
+  const diagram=current&&draft.view==='flat'?flatChart():chart();
+  const main=current?`<div class="dx-workspace">${diagram}${draftPanel()}</div>`:diagram;
+  content.innerHTML=`<div class="chart-stage">${toolbar}${main}</div>`+(paper||current?'':otherFindings()+history());
+  if(current)refreshDraft();
+ }
+ if($('#records'))drawHistory();
+ if(!paper&&page!==0&&!chartEditing())content.insertAdjacentHTML('beforeend',`<div class="flex between muted only-screen wrap" style="padding:2rem 0"><span>Dữ liệu minh họa được lưu trên trình duyệt này.</span><button class="link" data-act="reset">Khôi phục 3 ghi nhận mẫu</button></div>`)
+}
+function showPanel(title,main,foot,wide=false){
+ clearHover();
+ const v=$('#veil');if(v.hidden)focusReturn=document.activeElement;
+ v.hidden=false;$('#profile').inert=true;$('#tip').hidden=true;
+ v.innerHTML=`<section class="drawer ${wide?'wide':''}" role="dialog" aria-modal="true" aria-labelledby="drawer-title"><div class="drawer-head"><h3 id="drawer-title">${esc(title)}</h3>${iconBtn('dismiss','x','Đóng')}</div><div class="drawer-main">${main}</div><div class="drawer-foot">${foot}</div></section>`;
+ v.querySelector('.icon').focus();
+}
+function closePanel(){
+ $('#veil').hidden=true;$('#veil').replaceChildren();editor=null;$('#profile').inert=false;
+ if(focusReturn?.isConnected)focusReturn.focus({preventScroll:true});
+}
+function toothPreview(t,area=false){
+ const a=forTooth(t),sx=right(t)?-1:1,sy=upper(t)?1:-1;
+ return `${$('.drawing')?'':defs}<g transform="translate(28 ${upper(t)?85:8}) scale(${sx} ${sy})">${sideView(t,a)}${area?sideFaces(t,36):''}</g><g transform="translate(89 47) scale(${sx*1.9} ${sy*1.9})">${area?archFaces(t,a,'detail'):occlusalView(t,a)}</g>`
+}
+function directDiagnosis(){
+ const quick=['K02.1','K03.1','K04.0','K03.6'].map(findCode);
+ return `<section class="tooth-editor" aria-label="Chẩn đoán trực tiếp">
+  <div class="flex between"><h4>Chẩn đoán trực tiếp</h4><span class="muted small">Có thể chọn nhiều bệnh</span></div>
+  ${diseaseField({},true)}
+  <div class="quick-disease flex wrap">${quick.map(dx=>`<button class="scope" data-act="pick:${dx.code}" title="${dx.code} · ${modes[dx.mode]}">${esc(dx.name)}</button>`).join('')}</div>
+  <div id="dx-batch" hidden>
+   <div class="flex between batch-caption"><strong id="batch-count" aria-live="polite"></strong><span class="muted small">Bấm tên bệnh để chỉnh sửa</span></div>
+   <div id="batch-rows"></div>
+   <div id="batch-current">
+    <div id="location"></div>
+    ${field('note','Chú thích','','Nhập chú thích cho bệnh đang chọn')}
+    <details class="additional"><summary>Bệnh kèm theo và biến chứng ${ic('down')}</summary>
+     <div class="inline-fields">${field('extra','Bệnh kèm theo','','Nhập bệnh kèm theo')}${field('comp','Biến chứng','','Nhập biến chứng')}</div>
+    </details>
+   </div>
+  </div>
+ </section>`
+}
+const needsAreas=item=>item.dx.mode==='area'&&!item.areas.length;
+const batchLabel=item=>item.dx.mode==='whole'?'Nguyên răng':item.areas.join(' · ')||'Chưa chọn vùng';
+function selectDiagnosis(code){
+ const dx=findCode(code),{batch}=editor;
+ if(!dx||dx.mode==='mouth')return;
+ if(!batch.has(code))batch.set(code,{dx,areas:[],note:'',extra:'',comp:''});
+ editor.code=code;
+ $('#disease').value='';closeMenus();clearErrors();drawDirect()
+}
+function dropDiagnosis(code){
+ const {batch}=editor;
+ batch.delete(code);
+ if(editor.code===code)editor.code=Array.from(batch.keys()).at(-1);
+ drawDirect()
+}
+function updateBatchStatus(){
+ const {batch,code}=editor,item=batch.get(code);
+ const missing=[...batch.values()].filter(needsAreas);
+ const warning=$('#batch-warning'),save=$('#save-tooth');
+ $('#veil [data-act="history"]').title=batch.size?'Xem các bệnh đã lưu của răng này':'Xem lịch sử chẩn đoán';
+ warning.hidden=!missing.length;
+ warning.textContent=missing.length+' bệnh chưa chọn vùng';
+ save.disabled=!batch.size||!!missing.length;
+ save.innerHTML=ic('save')+(batch.size?'Lưu '+batch.size+' chẩn đoán':'Lưu chẩn đoán');
+ if(!item)return;
+ const status=$('#batch-rows .selected .batch-area');
+ status.textContent=batchLabel(item);
+ status.classList.toggle('incomplete',needsAreas(item));
+ if(item.dx.mode==='area'){
+  $$('#detail-tooth [data-zone],#location [data-act^="zone:"]').forEach(el=>{
+   const k=el.dataset.zone||el.dataset.act.split(':')[1];
+   el.setAttribute('aria-pressed',String(item.areas.includes(k)))
+  })
+ }
+}
+function drawDirect(){
+ const {active:t,batch,code}=editor,item=batch.get(code),byArea=item?.dx.mode==='area';
+ const preview=$('#detail-tooth');
+ preview.innerHTML=toothPreview(t,byArea);
+ for(const el of preview.querySelectorAll('[data-zone]')){
+  const k=el.dataset.zone;
+  el.dataset.act='zone:'+k;
+  const title=document.createElementNS('http://www.w3.org/2000/svg','title');
+  title.textContent=item.dx.name+' · '+areaNames[k];el.appendChild(title)
+ }
+ $$('.quick-disease button').forEach(b=>b.setAttribute('aria-pressed',String(batch.has(b.dataset.act.split(':')[1]))));
+ $('#dx-batch').hidden=!batch.size;
+ $('#batch-count').textContent='Đã chọn '+batch.size+' bệnh';
+ const box=$('#batch-rows'),top=box.scrollTop;
+ box.innerHTML=[...batch.values()].map(entry=>{
+  const {dx}=entry,on=code===choiceKey(dx);
+  return `<div class="batch-row ${on?'selected':''}">
+   <button class="batch-select" data-act="batch-focus:${choiceKey(dx)}" aria-pressed="${on}" title="${esc(dx.name)}">
+    <span class="batch-code">${dx.code}</span><strong>${esc(dx.name)}</strong>
+    <span class="batch-area ${needsAreas(entry)?'incomplete':''}">${batchLabel(entry)}</span>
+   </button>${iconBtn('batch-remove:'+choiceKey(dx),'x','Bỏ '+esc(dx.name))}</div>`
+ }).join('');
+ box.scrollTop=top;
+ if(!item){$('#location').replaceChildren();updateBatchStatus();return}
+ const row=box.querySelector('.selected');
+ if(row.offsetTop<box.scrollTop)box.scrollTop=row.offsetTop;
+ if(row.offsetTop+row.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=row.offsetTop+row.offsetHeight-box.clientHeight;
+ $('#location').innerHTML=byArea?`<section id="areafield" class="field">
+   <span class="label">Vùng răng ${t} · ${esc(item.dx.name)} <span class="req">*</span></span>
+   <div class="zone-panel">${zoneControls(t,item.areas)}</div><div class="error"></div>
+  </section>`:`<div class="whole-target flex">${ic('tooth')}<span>${esc(item.dx.name)} · Nguyên răng ${t}</span>${ic('check')}</div>`;
+ for(const key of ['note','extra','comp'])$('#'+key).value=item[key];
+ $('.additional').open=!!(item.extra||item.comp);
+ updateBatchStatus()
+}
+function toggleBatchArea(k){
+ const item=editor.batch.get(editor.code);
+ if(item?.dx.mode!=='area'||!zones(editor.active).includes(k))return;
+ const i=item.areas.indexOf(k);
+ if(i===-1)item.areas.push(k);else item.areas.splice(i,1);
+ updateBatchStatus()
+}
+function focusMissingDiagnosis(){
+ const item=[...editor.batch.values()].find(needsAreas);
+ if(!item)return;
+ selectDiagnosis(choiceKey(item.dx));
+ $('#areafield').scrollIntoView({block:'nearest'});
+ $('#areafield .zone-button').focus({preventScroll:true})
+}
+function batchRecords(tooth,batch){
+ const items=[...batch.values()];
+ if(!items.length||items.some(needsAreas))return [];
+ const stamp=Date.now(),date=new Intl.DateTimeFormat('en-GB').format(new Date(stamp));
+ return items.map(({dx,areas,note,extra,comp},i)=>({
+  ...dx,id:stamp+'-'+tooth+'-'+i,tooth,areas:dx.mode==='area'?areas.slice():[],
+  note:note.trim(),extra:extra.trim(),comp:comp.trim(),site:'',date,status:'Mới'
+ }))
+}
+function saveDirect(){
+ const {active:t,batch}=editor,add=batchRecords(t,batch);
+ if(!add.length)return focusMissingDiagnosis();
+ if(!mixed)child=t>50;
+ persist([...add,...rows],'Đã lưu '+add.length+' chẩn đoán cho răng '+t);
+ toothDetail(t)
+}
+function toothDetail(t){
+ const a=forTooth(t),bridge=paper&&[45,46,47].includes(t);
+ const info=`<div class="focus-tooth"><svg id="detail-tooth" viewBox="0 0 128 94" aria-label="Hình răng ${t}">${toothPreview(t)}</svg><div><h3>Răng ${t}</h3><b>${toothName(t)}${t>50?' sữa':''}</b><p class="muted">${archName(t)}</p></div></div>
+ ${bridge?'<p class="tag">Cầu răng 45–47 · '+(t===46?'Nhịp cầu':'Răng trụ')+'</p>':''}
+ ${paper?'':directDiagnosis()}
+ <h4 id="tooth-history" style="margin-top:1.6rem">${paper?'Tình trạng theo hình vẽ':'Chẩn đoán trong đợt 1'}</h4>
+ ${a.map(r=>`<div class="record"><div class="flex between"><div><h4 style="color:${tone(r)}">${esc(r.name)}</h4><span class="muted">${r.ref?esc(r.short):r.code+' · '+esc(r.date)}</span></div>${r.ref?'':'<span class="tag status">'+esc(r.status)+'</span>'}</div>
+ <div class="pair">${[['Vùng',r.areas.map(s=>s+' · '+areaNames[s]).join(', ')||'Nguyên răng'],['Bệnh kèm theo',r.extra],['Biến chứng',r.comp],['Chú thích',r.note]].filter(([,v])=>v).map(([k,v])=>`<span class="muted">${k}</span><span>${esc(v)}</span>`).join('')}</div></div>`).join('')||`<div class="empty">${summary(t)}</div>`}`;
+ const footer=paper?btn('dismiss','','Đóng')+btn('live','chart','Bệnh án · Đợt 1','primary'):
+  `<button class="link" id="batch-warning" data-act="batch-missing" hidden></button>`+btn('history','history','Xem lịch sử')+`<button id="save-tooth" class="btn primary" data-act="save" disabled>${ic('save')}Lưu chẩn đoán</button>`;
+ showPanel('Chi tiết răng '+t,info,footer);
+ if(!paper){
+  editor={fixed:true,active:t,batch:new Map(),code:null};
+  bindEditor()
+ }
+}
+
+const modes={area:'Theo vùng',whole:'Nguyên răng',mouth:'Ngoài sơ đồ răng'};
+const aliases={'K03.6':'vôi răng cạo vôi','K02.2':'sâu cement chân răng','K04.4':'viêm quanh cuống','K04.5':'viêm quanh cuống','K01.1':'mọc lệch răng khôn','K01.0':'mọc ngầm','K04.6':'áp xe quanh cuống','K04.7':'áp xe quanh cuống','K08.3':'sót chân','K00.0':'thiếu răng ít răng','K05.3':'viêm nha chu','K02.1':'sâu răng','K02.0':'sâu răng'};
+const popular=['K02.1','K02.0','K04.0','K08.1','K01.0','K03.6','K03.1','K04.1','K05.3','K08.3','K07.4','K14.0'];
+function lookupDiagnoses(term){
+ const query=norm(term).replace(/\s+/g,' ');
+ if(!query)return [...popular.map(findCode),...choices.filter(c=>!popular.includes(choiceKey(c)))];
+ const exact=excelLookup[query];
+ if(Array.isArray(exact))return choices.filter(c=>exact.includes(c.code));
+ const tokens=query.split(/\s+/),direct=[],related=[];
+ for(const c of choices){
+  const text=norm(c.code+' '+c.name+' '+modes[c.mode]);
+  if(tokens.every(k=>text.includes(k))){direct.push(c);continue}
+  const extended=text+' '+norm([aliases[c.code],excelTerms[c.code],groups[c.code.slice(0,3)]].join(' '));
+  if(tokens.every(k=>extended.includes(k)))related.push(c)
+ }
+ return direct.length?direct:related
+}
+function emptyDiagnosis(term){
+ const absent=/s03\.?2|trat khop rang/.test(norm(term));
+ return '<div class="empty">'+(absent?'Chưa tìm thấy S03.2 trong Bệnh án trên Wisere test.':'Không tìm thấy mã hoặc tên bệnh')+'</div>'
+}
+function searchCatalog(){
+ const val=!editor.fixed&&editor.dx?'':norm($('#disease').value),list=$('#picker-list');
+ const results=lookupDiagnoses(val);
+ list.innerHTML=results.map(c=>{
+  const key=choiceKey(c),selected=editor.fixed?editor.batch.has(key):editor.dx===c;
+  return `<button type="button" class="ant-select-item-option" data-act="pick:${key}" role="option" aria-selected="${selected}"><b>${c.code}</b><span style="white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;flex:1" title="${esc(c.name)}">${esc(c.name)}</span><small>${modes[c.mode]}</small>${selected?ic('check'):''}</button>`
+ }).join('')||emptyDiagnosis(val);list.hidden=false;list.scrollTop=0;
+ const bottom=$('.drawer-main').getBoundingClientRect().bottom;
+ const room=bottom-$('#disease').getBoundingClientRect().bottom-12;
+ list.style.maxHeight='min(28rem, '+Math.max(room,110)+'px)';
+}
+function field(id,title,value,placeholder,max=250){
+ return `<div class="field"><label for="${id}">${title}</label><input class="input__text-md" id="${id}" maxlength="${max}" value="${esc(value)}" placeholder="${placeholder}"><div class="error"></div></div>`
+}
+function diseaseField(r,multiple=false){
+ return `<div class="field" id="dxfield"><label for="disease">${multiple?'Chọn bệnh':'Bệnh chính'} <span class="req">*</span></label>
+ <div class="find">${ic('search')}<input id="disease" class="input__text-md" placeholder="Tìm tên chẩn đoán hoặc mã ICD-10" autocomplete="off" value="${esc(r.code?r.code+' · '+r.name:'')}"></div>
+ <div id="picker-list" class="menu" role="listbox" aria-multiselectable="${multiple}" hidden></div><div class="error"></div></div>`
+}
+function edit(r={}){
+ const focus=r.tooth;
+ editor={id:r.id,dx:existingDx(r),selected:new Map(focus?[[focus,[...(r.areas||[])]]]:[]),active:focus,child:focus?focus>50:child};
+ const html=`${diseaseField(r)}
+ <div id="location"></div><div id="sitefield" hidden>${field('site','Vị trí hoặc phạm vi <span class="req">*</span>',r.site,'Nhập vị trí ghi nhận',120)}</div>
+ <div class="inline-fields">${field('extra','Bệnh kèm theo',r.extra,'Nhập bệnh kèm theo')}${field('comp','Biến chứng',r.comp,'Nhập biến chứng')}</div>
+ <div class="field"><label for="note">Chú thích</label><textarea class="input__text-md" id="note" maxlength="250" placeholder="Nhập chú thích">${esc(r.note)}</textarea><div class="help" style="text-align:right" id="counter">${(r.note||'').length}/250</div></div>`;
+ showPanel((r.id?'Chỉnh sửa':'Thêm')+' chẩn đoán · Đợt 1',html,btn('dismiss','','Hủy')+btn('save','save','Lưu chẩn đoán','primary'),true);
+ bindEditor();
+}
+function bindEditor(){
+ drawPick();$('#disease').addEventListener('focus',e=>{e.target.select();searchCatalog()});
+ $('#disease').addEventListener('click',searchCatalog);
+ $('#disease').addEventListener('input',()=>{
+  if(!editor.fixed){editor.dx=null;clearErrors();drawPick()}
+  searchCatalog()
+ });
+ if(editor.fixed){
+  for(const key of ['note','extra','comp'])$('#'+key).oninput=ev=>{
+   const item=editor.batch.get(editor.code);
+   if(item)item[key]=ev.target.value
+  }
+ }
+ if($('#counter'))$('#note').oninput=e=>$('#counter').textContent=e.target.value.length+'/250';
+}
+function drawPick(){
+ const e=editor,m=e.dx?.mode;
+ if(e.fixed)return drawDirect();
+ $('#sitefield').hidden=m!=='mouth';
+ if(m==='mouth'){$('#location').innerHTML='<div class="tag" style="margin-bottom:2rem">Ngoài sơ đồ răng</div>';return}
+ const q1=(e.child?5:1),n=e.child?5:8;
+ const numbers=b=>Array.from({length:n},(_,i)=>b*10+i+1);
+ let layout=[[...numbers(q1).reverse(),...numbers(q1+1)],[...numbers(q1+3).reverse(),...numbers(q1+2)]];
+ const tabset=`<div class="seg">${['Răng vĩnh viễn','Răng sữa'].map((s,i)=>`<button data-act="kind:${i}" aria-pressed="${e.child===!!i}">${s}</button>`).join('')}</div>`;
+ $('#location').innerHTML=`<div class="field" id="teethfield"><div class="flex between wrap" style="margin-bottom:1rem"><strong style="font-size:14px">Chọn răng <span class="req">*</span></strong>${tabset}</div>
+ <div class="tooth-grid">${layout.map(row=>`<div class="numbers">${row.map((t,i)=>`<button class="${i===n-1?'center':''}" data-act="toggle:${t}" aria-label="Chọn răng ${t}" aria-pressed="${e.selected.has(t)}">${t}</button>`).join('')}</div>`).join('')}</div>
+ <div class="help flex wrap between"><span>${e.selected.size?'Đã chọn '+[...e.selected.keys()].join(', '):'Chưa chọn răng'}</span>${!e.id?`<div class="flex gap2">${['Hàm trên','Hàm dưới','Hai hàm','Bỏ chọn'].map((s,i)=>`<button class="link" data-act="quick:${i}">${s}</button>`).join('')}</div>`:''}</div><div class="error"></div></div>
+ ${m==='area'?`<section class="field" id="areafield"><span class="label">Vùng răng <span class="req">*</span></span><div class="zone-panel">${e.selected.size?zonePanel():'Chọn răng để ghi từng vùng tổn thương.'}</div><div class="error"></div></section>`:m==='whole'?'<div class="tag" style="margin-bottom:2rem">Áp dụng cho nguyên răng</div>':''}`;
+ e.layout=layout;
+}
+function zonePanel(){
+ const e=editor,t=e.active,a=e.selected.get(t);
+ const tabs=`<div class="zone-tabs">${[...e.selected].map(([id,ar])=>`<button data-act="active:${id}" aria-pressed="${t===id}">Răng ${id} · ${ar.join('')||'—'}</button>`).join('')}</div>`;
+ return tabs+zoneControls(t,a)
+}
+function zoneControls(t,a){
+ const segments=faceLayout(t);
+ return `<div class="zone-control"><svg viewBox="0 0 120 120" aria-label="Vùng răng ${t}">${segments.map(([k,p,x,y])=>`<g class="zone-button" data-act="zone:${k}" role="button" tabindex="0" aria-label="${areaNames[k]}" aria-pressed="${a.includes(k)}"><path d="${p}"/><text x="${x}" y="${y}">${k}</text></g>`).join('')}</svg>
+ <div class="area-chips">${zones(t).map(k=>`<button data-act="zone:${k}" aria-pressed="${a.includes(k)}"><b>${k}</b>${areaNames[k]}</button>`).join('')}</div></div>`
+}
+function clearErrors(){$$('.invalid').forEach(el=>el.classList.remove('invalid'));$$('.error').forEach(el=>el.textContent='')}
+function errorAt(id,msg){
+ const el=$(id).closest('.field');
+ el.classList.add('invalid');el.querySelector('.error').textContent=msg;
+ el.scrollIntoView({block:'nearest'})
+}
+function save(){
+ if(editor.fixed)return saveDirect();
+ clearErrors();
+ const {dx,selected,id}=editor;
+ if(!dx)return errorAt('#dxfield','Chọn bệnh trong danh mục.');
+ const site=$('#site').value.trim();
+ if(dx.mode==='mouth'&&!site)return errorAt('#site','Nhập vị trí hoặc phạm vi ghi nhận.');
+ if(dx.mode!=='mouth'&&!selected.size)return errorAt('#teethfield','Chọn ít nhất một răng.');
+ const add=[],old=rows.find(r=>r.id===id);
+ for(const [tooth,surfaces] of dx.mode==='mouth'?[[0,[]]]:selected){
+  if(dx.mode==='area'&&surfaces.some(k=>!zones(tooth).includes(k))){
+    editor.active=tooth;drawPick();return errorAt('#areafield','Vùng cũ chưa khớp danh mục. Hãy chọn lại răng '+tooth+' và kiểm tra vùng cần lưu.')
+   }
+   if(dx.mode==='area'&&!surfaces.length){
+   editor.active=tooth;drawPick();return errorAt('#areafield','Chọn ít nhất một vùng cho răng '+tooth+'.');
+  }
+  add.push({...dx,id:id||String(Date.now())+'-'+tooth,tooth,areas:dx.mode==='area'?surfaces.slice():[],site:tooth?'':site,extra:$('#extra').value.trim(),comp:$('#comp').value.trim(),note:$('#note').value.trim(),date:old?.date||new Intl.DateTimeFormat('en-GB').format(new Date()),status:'Mới'});
+ }
+ const selectedKinds=new Set(add.map(r=>r.tooth>50));
+ if(add[0].tooth&&!mixed){mixed=selectedKinds.size>1;child=!mixed&&add[0].tooth>50}
+ const message=id?'Đã cập nhật chẩn đoán':'Đã thêm '+add.length+' ghi nhận';
+ persist(id?rows.map(r=>r.id===id?add[0]:r):[...add,...rows],message)
+}
+function persist(next,msg){
+ rows=next;try{localStorage.setItem(storageKey,JSON.stringify(rows))}catch{msg+=' · Chỉ lưu trong phiên hiện tại'}
+ paper=false;filter='';status='Tất cả trạng thái';closePanel();render();toast(msg)
+}
+
+function showLegend(){
+ showPanel('Ký hiệu trên sơ đồ',`<h4>Ghi nhận từ hình vẽ</h4>
+ <div class="record">${[['Inlay','Phục hình khảm trong thân răng'],['MB','Mão sứ kim loại'],['FMC','Mão kim loại toàn phần'],['RCF','Đã trám bít ống tủy'],['Cầu 45–47','Răng 45 và 47 là trụ, răng 46 là nhịp cầu.'],['Dấu X','Vị trí mất răng'],['Nguyên vẹn','Chỉ hiển thị khi có ghi nhận rõ trong mẫu.']].map(([c,n])=>`<div class="pair"><b>${c}</b><span>${n}</span></div>`).join('')}</div>
+ <h4 style="margin-top:2.5rem">Ký hiệu vùng răng</h4><div class="record">${Object.entries(areaNames).map(([c,n])=>`<div class="pair"><b>${c}</b><span>${n}</span></div>`).join('')}</div>`,btn('dismiss','','Đóng','primary'))
+}
+function closeMenus(){
+ $$('.menu').forEach(m=>m.hidden=true);$$('.ws-select [aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'))
+}
+function jump(p=2,sample=false){
+ page=p;paper=sample;closePanel();status='Tất cả trạng thái';filter='';
+ if(paper){mixed=child=false}
+ render();$('#content').scrollTop=0;
+}
+function run(s){
+ const [act,arg,val]=s.split(':'),e=editor,n=Number(arg);
+ switch(act){
+ case 'page':if(n!==page)jump(n);break;
+ case 'paper':jump(2,true);break;
+ case 'live':jump();break;
+ case 'close':$('#profile').hidden=true;$('#shell').hidden=false;break;
+ case 'open':$('#profile').hidden=false;$('#shell').hidden=true;jump(2,paper);break;
+ case 'fold':$('#shell').classList.toggle('fold');break;
+ case 'dent':child=n===1;mixed=n===2;if(draft&&!mixed&&draft.active&&(draft.active>50)!==child)draft.active=0;render();$('#content').scrollTop=0;break;
+ case 'legend':showLegend();break;
+ case 'print':window.print();break;
+ case 'history':
+  if(e?.batch?.size){$('#tooth-history').scrollIntoView({behavior:'smooth',block:'start'});break}
+  closePanel();$('#history').scrollIntoView({behavior:'smooth',block:'start'});$('#filter').focus({preventScroll:true});break;
+ case 'select':{
+  const box=$('#'+arg),menu=box.querySelector('.menu'),wasClosed=menu.hidden;closeMenus();menu.hidden=!wasClosed;
+  box.querySelector('button').setAttribute('aria-expanded',String(wasClosed));
+  if(wasClosed&&menu.getBoundingClientRect().bottom>innerHeight){menu.style.cssText='top:auto;bottom:calc(100% + 4px)'}else menu.style.cssText='';
+  break;
+ }
+ case 'option':status=val;$('#status').outerHTML=dropdown('status',['Tất cả trạng thái','Mới','Lên kế hoạch','Đang thực hiện','Hoàn tất'],status);drawHistory();break;
+ case 'new':edit();break;
+ case 'view':preferredView[draft.dx.mode]=draft.view=arg;render();$('#content').scrollTop=0;break;
+ case 'jaw':{
+  const ts=arches().flat().concat(mixed?mixedTeeth:[]).filter(t=>n===2||upper(t)===(n===0));
+  const all=ts.every(t=>draft.selected.has(t));
+  ts.forEach(t=>all?draft.selected.delete(t):draft.selected.set(t,[]));
+  refreshDraft();break
+ }
+ case 'unpick':
+  if(n){draft.selected.delete(n);if(n===draft.active)draft.active=0}
+  else{draft.selected.clear();draft.active=0}
+  refreshDraft();break;
+ case 'face':markTooth(draft.active,arg);$('#focus-zones [data-act="face:'+arg+'"]')?.focus({preventScroll:true});break;
+ case 'focus-tooth':{
+  if(!mixed&&child!==(n>50)){child=n>50;render()}
+  draft.active=n;refreshDraft();
+  const el=$('.chart-card .tooth[data-t="'+n+'"]');
+  el?.scrollIntoView({block:'nearest',inline:'nearest'});el?.focus({preventScroll:true});break
+ }
+ case 'commit-dx':commitDx();break;
+ case 'change-dx':
+  if(draft.selected.size||draft.note.trim()){
+   showPanel('Đổi bệnh','<p>Các răng và chú thích đang chọn chưa được lưu. Bạn muốn bỏ phần đang chọn để đổi bệnh?</p>',btn('dismiss','','Tiếp tục chọn')+btn('cancel-dx:change','','Bỏ và đổi bệnh','primary'))
+  }else{endDx();scopeCatalog()}
+  break;
+ case 'cancel-dx':closePanel();endDx();if(arg==='change')scopeCatalog();break;
+ case 'codes':scopeCatalog();break;
+ case 'use':beginDx(arg);break;
+ case 'edit':{const r=rows.find(r=>r.id===arg);if(r&&r.status==='Mới'&&!r.linked)edit(r);break}
+ case 'batch-focus':selectDiagnosis(arg);$('#batch-rows .selected button')?.focus({preventScroll:true});break;
+ case 'batch-remove':dropDiagnosis(arg);break;
+ case 'batch-missing':focusMissingDiagnosis();break;
+ case 'pick':{
+  if(e.fixed){selectDiagnosis(arg);break}
+  const dx=findCode(arg);
+  if(!dx)return;
+  e.dx=dx;$('#disease').value=dx.code+' · '+dx.name;closeMenus();clearErrors();
+  if(dx.mode!=='area')e.selected.forEach((_,k)=>e.selected.set(k,[]));drawPick();break;
+ }
+ case 'kind':e.child=!!n;drawPick();break;
+ case 'quick':{
+  e.selected.clear();const list=n===3?[]:n===2?e.layout.flat():e.layout[n];
+  list.forEach(t=>e.selected.set(t,[]));e.active=list[0];clearErrors();drawPick();break
+ }
+ case 'toggle':{
+  if(e.selected.has(n)){e.selected.delete(n);e.active=[...e.selected.keys()].at(-1)}
+  else{if(e.id)e.selected.clear();e.selected.set(n,[]);e.active=n}
+  clearErrors();drawPick();break;
+ }
+ case 'active':e.active=n;drawPick();break;
+ case 'zone':{
+  if(e.fixed){toggleBatchArea(arg);break}
+  const selected=e.selected.get(e.active);if(!selected)break;
+  if(selected.includes(arg))selected.splice(selected.indexOf(arg),1);else selected.push(arg);
+  const focus=document.activeElement;
+  clearErrors();drawPick();
+  if(focus?.dataset?.act===s)$('#location '+focus.localName+'[data-act="'+s+'"]')?.focus({preventScroll:true});
+  break;
+ }
+ case 'save':save();break;
+ case 'dismiss':closePanel();break;
+ case 'remove':{
+  const r=rows.find(x=>x.id===arg);
+  if(r&&!r.linked&&r.status==='Mới')showPanel('Xóa chẩn đoán',`<p>Bạn muốn xóa ghi nhận <b>${esc(r.name)}</b> tại ${r.tooth?'răng '+r.tooth:esc(r.site)} khỏi bản mẫu?</p>`,btn('dismiss','','Hủy')+btn('delete:'+arg,'trash','Xóa','danger'));break
+ }
+ case 'delete':persist(rows.filter(r=>r.id!==arg||r.linked||r.status!=='Mới'),'Đã xóa ghi nhận trong bản mẫu');break;
+ case 'reset':showPanel('Khôi phục dữ liệu mẫu','<p>Các thay đổi trên trình duyệt này sẽ được thay bằng ba ghi nhận ban đầu của răng 16 và 36.</p>',btn('dismiss','','Hủy')+btn('restore','','Khôi phục','primary'));break;
+ case 'restore':child=mixed=false;persist(seed.slice(),'Đã khôi phục dữ liệu mẫu');break;
+ }
+}
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('[data-act]'),t=ev.target.closest('[data-t]');
+ if(!ev.target.closest('.ws-select')&&ev.target.id!=='disease')closeMenus();
+ if(a)run(a.dataset.act);
+ else if(t)activateTooth(t,ev.target.closest('[data-zone]')?.dataset.zone);
+ else if(ev.target===$('#veil'))closePanel()
+});
+document.addEventListener('input',ev=>{
+ const {id,value}=ev.target;
+ if(id==='filter'){filter=value;drawHistory()}
+ if(id==='dx-note')draft.note=value;
+
+});
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'){
+  if($('.menu:not([hidden])'))closeMenus();else if(!$('#veil').hidden)closePanel();else $('#tip').hidden=true;
+ }
+ const t=ev.target;
+ if(t.id==='disease'&&['ArrowDown','Enter'].includes(ev.key)&&!$('#picker-list').hidden){
+  ev.preventDefault();const first=$('#picker-list button');
+  if(ev.key==='Enter'&&t.value.trim()&&!editor.dx)first?.click();else first?.focus();return
+ }
+ if(t.matches('[role=option]')&&['ArrowDown','ArrowUp'].includes(ev.key)){ev.preventDefault();(ev.key==='ArrowDown'?t.nextElementSibling:t.previousElementSibling)?.focus();return}
+ if(t.matches('g[role=button]')&&['Enter',' '].includes(ev.key)){
+  ev.preventDefault();
+  if(t.dataset.t)activateTooth(t);
+  else if(t.dataset.act)run(t.dataset.act);
+  else if(t.dataset.zone)activateTooth(t.closest('[data-t]'),t.dataset.zone)
+ }
+ if(ev.key==='Tab'&&!$('#veil').hidden){
+ const all=$$('#veil button:not(:disabled),#veil input,#veil textarea,#veil [tabindex="0"]').filter(x=>x.getClientRects().length);
+ if(ev.shiftKey&&t===all[0]){ev.preventDefault();all.at(-1)?.focus()}else if(!ev.shiftKey&&t===all.at(-1)){ev.preventDefault();all[0]?.focus()}
+ }
+});
+function clearHover(){document.querySelectorAll('.hot').forEach(el=>el.classList.remove('hot'));$('#tip').hidden=true}
+document.addEventListener('pointerover',ev=>{
+ const el=ev.target.closest('[data-t]');if(!el)return;
+ if(chartEditing()){
+  const k=ev.target.closest('[data-zone]')?.dataset.zone;
+  $('#point-hint').textContent='Răng '+el.dataset.t+' · '+(k?areaNames[k]+' ('+k+')':draft.dx.mode==='whole'?'Nguyên răng':'Chọn vùng trong bảng bên phải');
+ }
+ if(el.contains(ev.relatedTarget))return;
+ const t=+el.dataset.t;clearHover();
+ $$('[data-t="'+t+'"]').forEach(x=>x.classList.add('hot'));
+ if(chartEditing()||ev.pointerType==='touch')return;
+ const tip=$('#tip');
+ tip.innerHTML=`<strong>Răng ${t} · ${toothName(t)}</strong>${esc(summary(t))}${paper&&[45,46,47].includes(t)?'<br>Cầu răng 45–47':''}`;
+ tip.hidden=false;tip.style.left=Math.max(8,Math.min(ev.clientX+14,innerWidth-tip.offsetWidth-12))+'px';tip.style.top=(ev.clientY+tip.offsetHeight+18<innerHeight?ev.clientY+17:ev.clientY-tip.offsetHeight-12)+'px';
+});
+document.addEventListener('pointerout',ev=>{const el=ev.target.closest('[data-t]');if(el&&!el.contains(ev.relatedTarget)){clearHover();if(chartEditing())$('#point-hint').textContent=pointHint()}});
+document.addEventListener('scroll',clearHover,true);
+if('scrollRestoration' in window.history)window.history.scrollRestoration='manual';
+shell();render();
+</script>
+</body>
+</html>
