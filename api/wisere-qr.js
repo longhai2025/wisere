@@ -2,6 +2,8 @@ const crypto = require('node:crypto')
 const QR = require('qrcode')
 const {get, put, BlobPreconditionFailedError} = require('@vercel/blob')
 const {pdf,title,paragraphs,clinic,name,date} = require('../ky-qr/lib/pdf')
+const cover=require('../ky-qr/hc01')
+const render=(s,...args)=>s.hc?cover.pdf(s,...args):pdf(s,...args)
 const valid = key => typeof key==='string' && /^[0-9a-f]{48}$/.test(key)
 const file = key => 'ky-qr/v1/'+key+'.json'
 async function read(key){
@@ -48,15 +50,17 @@ module.exports=async function handler(req,res){
   if(op==='new'){
     if(tooFast(req))return fail(429,'Đã tạo nhiều mã liên tiếp. Hãy thử lại sau một phút.')
     const fresh=crypto.randomBytes(24).toString('hex')
-    const url=origin+'/ky-qr/phone.html#'+fresh
+    const hc=req.body.hc ? cover.checked(req.body.hc) : null
+    if(req.body.hc&&!hc)return fail(400,'Vui lòng kiểm tra thông tin HC-01.')
+    const url=origin+(hc?'/ky-qr/hc01.html#':'/ky-qr/phone.html#')+fresh
     const qr=await QR.toDataURL(url,{width:400,margin:4})
-    const start=Date.now(),id='CK-'+fresh.slice(0,8).toUpperCase()
+    const start=Date.now(),id=(hc?'HC01-':'CK-')+fresh.slice(0,8).toUpperCase()
     const previous=req.body.previous
     if(valid(previous)){
       const old=await read(previous)
-      if(old?.s.state==='waiting')await write(previous,{...old.s,state:'replaced'},old.etag)
+      if(old?.s.state==='waiting'&&Boolean(old.s.hc)===Boolean(hc))await write(previous,{...old.s,state:'replaced'},old.etag)
     }
-    await write(fresh,{start,id,state:'waiting'})
+    await write(fresh,{start,id,state:'waiting',hc})
     return res.json({id,start,key:fresh,url,qr})
   }
   if(!valid(key))return fail(400,'Quét lại mã QR trên máy tính.')
@@ -68,12 +72,12 @@ module.exports=async function handler(req,res){
   if(s.state==='signed'&&Date.now()>=s.until)return expired()
   if(s.state==='waiting'&&!left)s.state='expired'
   const info=()=>({title,paragraphs,clinic,name,created:date(s.start),id:s.id,
-    state:s.state,open:s.open,left,time:s.time?date(s.time):null,until:s.until})
+    state:s.state,open:s.open,left,time:s.time?date(s.time):null,until:s.until,...(s.hc?cover.info(s.hc):{})})
   if(op==='state')return res.json(info())
   if(s.state==='expired')return expired()
   if(op==='pdf'){
     if(!['waiting','signed'].includes(s.state))return expired()
-    const bytes=s.result?Buffer.from(s.result,'base64'):await pdf(s)
+    const bytes=s.result?Buffer.from(s.result,'base64'):await render(s)
     res.setHeader('Content-Type','application/pdf')
     res.setHeader('Content-Disposition','inline; filename="'+s.id+'.pdf"')
     return res.send(bytes)
@@ -89,7 +93,7 @@ module.exports=async function handler(req,res){
       return fail(400,'Vui lòng xóa và ký lại, sau đó đánh dấu đồng ý.')
     s.time=Date.now()
     s.until=s.time+3600000
-    s.result=(await pdf(s,lines,s.time)).toString('base64')
+    s.result=(await render(s,lines,s.time)).toString('base64')
     s.state='signed'
   }else s.state='declined'
   if(Date.now()>=s.start+600000)return expired()
