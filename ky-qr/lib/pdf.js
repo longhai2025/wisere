@@ -1,4 +1,3 @@
-const PDF=require('pdfkit')
 const title='Phiếu cam kết nhổ răng'
 const paragraphs=[
 ['Phương án điều trị','Nhổ răng 38 (răng khôn hàm dưới bên trái) theo kế hoạch điều trị đã trao đổi với bác sĩ Trần Minh Đức.'],
@@ -6,7 +5,8 @@ const paragraphs=[
 ['Xác nhận của người bệnh','Tôi đã có cơ hội đặt câu hỏi và được giải đáp. Tôi tự nguyện đồng ý thực hiện thủ thuật được mô tả trong phiếu này.']]
 const name='Nguyễn Văn An', clinic='Nha khoa Wisere'
 const date=t=>new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})
-function pdf(s,lines,time){
+async function pdf(s,lines,time){
+ const {default:PDF}=await import('pdfkit')
  return new Promise((resolve,reject)=>{
  const d=new PDF({size:'A4',margin:0,info:{Title:title}}),buffers=[]
  d.on('data',b=>buffers.push(b)).on('end',()=>resolve(Buffer.concat(buffers))).on('error',reject)
@@ -44,4 +44,3 @@ function pdf(s,lines,time){
  })
 }
 module.exports={pdf,title,paragraphs,name,clinic,date}
-
