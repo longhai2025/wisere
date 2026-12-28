@@ -10,29 +10,27 @@ const icon=n=>`<i data-lucide="${n}"></i>`
 const endpoint=(op,key='')=>'/api/wisere-qr?op='+op+'&key='+encodeURIComponent(key)
 if($('#menu')){
  $('#menu').innerHTML=['Biểu đồ','Lịch hẹn','POS','Kinh doanh','Tiếp thị','Khách hàng','Danh mục','Vận chuyển','Nhân sự','Nhà cung cấp','Báo cáo','Labo'].map((label,i)=>`<div class="item ${i===5?'current':''}">${icon(['chart-pie','calendar-days','monitor','briefcase-business','megaphone','users','boxes','truck','contact','building-2','chart-no-axes-combined','flask-conical'][i])}${label}</div>`).join('')
- let last='',busy=false,watch=true,password=''
+ let last='',busy=false,watch=true
  let session=JSON.parse(sessionStorage.getItem('session')||'null')
  const history=()=>JSON.parse(sessionStorage.getItem('records')||'[]').filter(r=>r.until>Date.now()&&/^[a-f0-9]{48}$/.test(r.key))
  icons()
- $('#create').onsubmit=e=>{e.preventDefault();password=$('#pass').value;update(true)}
- function showLogin(){
-   $('#workspace').hidden=true;$('#login').hidden=false;$('#history').hidden=true
-   $('#pass').focus()
- }
- async function update(fresh=false){
+ $('#login')?.remove()
+ async function update(fresh=false,initial=false){
  if(busy)return
  busy=true
  try{
- if(fresh){
-   if(!password)return showLogin()
-   session=await api(endpoint('new'),{password,previous:session?.key})
-   sessionStorage.setItem('session',JSON.stringify(session))
-   $('#pass').value=''
-   watch=true
+ let state
+ if(!fresh && session){
+   try{state=await api(endpoint('state',session.key))}
+   catch(e){if(!/hết hạn|mã mới/.test(e.message))throw e}
  }
- if(!session)return showLogin()
- $('#login').hidden=true
- const s={...session,...await api(endpoint('state',session.key))}
+ if(!state || (initial && state.state!=='waiting') || (state.state==='expired'&&!state.open)){
+   session=await api(endpoint('new'),{previous:session?.key})
+   sessionStorage.setItem('session',JSON.stringify(session))
+   state=await api(endpoint('state',session.key))
+ }
+ $('#loading')?.remove()
+ const s={...session,...state}
  watch=s.state==='waiting'
  if(s.state==='signed'&&!history().some(r=>r.key===s.key)){
    const row={key:s.key,time:s.time,id:s.id,until:s.until}
@@ -64,24 +62,34 @@ if($('#menu')){
  `<h3>${({declined:'Người bệnh đã từ chối',expired:'Mã QR đã hết hạn',saving:'Đang lưu PDF…'})[s.state]}</h3>`
  if(done) icons()
  if(done) $('#panel svg').classList.add('big')
- if(s.state!=='saving')$('#panel').insertAdjacentHTML('beforeend',`<button class="text" id="renew">${icon('refresh-cw')} ${done?'Tạo phiếu thử mới':'Tạo mã QR mới'}</button><p class="hint">Chỉ dùng chữ ký thử. Không nhập thông tin thật.</p>`)
+ if(s.state!=='saving')$('#panel').insertAdjacentHTML('beforeend',`<button class="text" id="renew">${icon('refresh-cw')} ${done?'Tạo phiếu thử mới':'Tạo mã QR mới'}</button><p class="hint">Chỉ vẽ nét thử. Không dùng dữ liệu thật. PDF tải được trong 60 phút, dữ liệu lưu một ngày.</p>`)
  if($('#renew'))$('#renew').onclick=()=>update(true)
  if($('#copy'))$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(s.url);$('#message').textContent='Đã sao chép liên kết'}catch{$('#message').textContent=s.url}}
  $('#message').textContent=''
  icons()
  }
  if($('#time'))$('#time').textContent='Còn '+Math.floor(s.left/60)+':'+String(s.left%60).padStart(2,'0')
- }catch(e){if(fresh||/hết hạn|mã mới/.test(e.message)){watch=false;password="";showLogin()}error(e)}finally{busy=false}
+ }catch(e){
+   $('#loading')?.remove()
+   error(e)
+   if(!session||fresh||!last||/nhiều mã/.test(e.message)){
+     watch=false
+     const retry=document.createElement('button')
+     retry.className='text';retry.textContent='Thử lại'
+     retry.onclick=()=>update(fresh)
+     $('#error').append(retry)
+   }
+ }finally{busy=false}
  }
  $('#active').onclick=()=>{$('#workspace').hidden=false;$('#history').hidden=true;$('#past').className='';$('#active').className='on';update()}
  $('#past').onclick=async()=>{
- $('#login').hidden=true;$('#workspace').hidden=true;$('#history').hidden=false;$('#past').className='on';$('#active').className=''
+ $('#workspace').hidden=true;$('#history').hidden=false;$('#past').className='on';$('#active').className=''
  try{const records=history()
  $('#history').innerHTML=records.map(({id,key,time})=>`<div class="row">${icon('file-check')}<div><h4>Phiếu cam kết nhổ răng · ${id}</h4><small>Nguyễn Văn An · ${time}</small></div><div class="spacer"></div><span class="status ok">Đã ký</span><a href="${endpoint('pdf',key)}" target="_blank">Xem PDF</a><a href="${endpoint('pdf',key)}" download>Tải về</a></div>`).join('')||'Chưa có phiếu đã ký.'
  icons()}catch(e){error(e)}
  }
- if(session)update()
- setInterval(()=>{if(session&&watch&&!document.hidden&&$('#login').hidden)update()},3000)
+ update(false,true)
+ setInterval(()=>{if(session&&watch&&!document.hidden)update()},3000)
 }else{
  const key=location.hash.slice(1).split(/[?&/]/)[0],box=$('#mobile')
  const view=(text='Xem bản PDF')=>`<a href="${endpoint('pdf',key)}" target="_blank">${icon('file-text')} ${text}</a>`
@@ -132,5 +140,3 @@ if($('#menu')){
  }
  api(endpoint('open',key),{}).then(render).catch(e=>{box.textContent='';error(e)})
 }
-
-
