@@ -20,6 +20,17 @@ function validLines(lines){
   lines.every(l=>Array.isArray(l)&&l.length>=2&&l.every(p=>Array.isArray(p)&&p.length===2&&
     p.every((n,i)=>Number.isFinite(n)&&n>=0&&n<=[900,400][i])))
 }
+// Best-effort burst limit per warm function instance.
+const attempts=new Map()
+function tooFast(req){
+ const ip=String(req.headers['x-real-ip']||req.headers['x-forwarded-for']||'local').split(',')[0]
+ const now=Date.now()
+ for(const [k,v] of attempts)if(v.end<=now)attempts.delete(k)
+ const item=attempts.get(ip)||{end:now+60000,count:0}
+ if(attempts.size>4096)return true
+ attempts.set(ip,item)
+ return ++item.count>12
+}
 module.exports=async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('X-Robots-Tag','noindex')
@@ -35,9 +46,7 @@ module.exports=async function handler(req,res){
   if(post&&(req.headers.origin!==origin||req.headers['content-type']?.split(';')[0]!=='application/json'))
     return fail(403,'Hãy mở liên kết trong Chrome hoặc Safari.')
   if(op==='new'){
-    const secret=process.env.DEMO_PASSWORD
-    if(!secret||secret.length<12)return fail(503,'Chưa cấu hình mật khẩu tạo phiếu.')
-    if(secret!==req.body?.password)return fail(401,'Mật khẩu tạo phiếu chưa đúng.')
+    if(tooFast(req))return fail(429,'Đã tạo nhiều mã liên tiếp. Hãy thử lại sau một phút.')
     const fresh=crypto.randomBytes(24).toString('hex')
     const url=origin+'/ky-qr/phone.html#'+fresh
     const qr=await QR.toDataURL(url,{width:400,margin:4})
