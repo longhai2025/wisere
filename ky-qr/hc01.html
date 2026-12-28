@@ -73,6 +73,35 @@ canvas{display:block;width:100%;aspect-ratio:9/4;touch-action:none;border:1px da
 @media(max-width:900px){.third{grid-template-columns:1fr 1fr}.head{grid-template-columns:1fr 1fr}.head .center{grid-row:1;grid-column:span 2;margin-bottom:1rem}.methods{grid-template-columns:repeat(2,1fr)}
 footer{gap:1rem;padding:0 1.5rem}footer .btn{min-width:0;flex:1;padding:0 1rem}#preview{display:flex;flex-direction:column-reverse;height:auto}iframe{height:55vh}main{padding:2rem 1rem}}
 @media(max-width:620px){.grid,.third,.checks,.head{grid-template-columns:1fr}.head .center{grid-column:1}.codes{text-align:left}.head .select{width:20rem}form{padding:1rem}header button{right:1rem}h1{font-size:2.2rem}.tablewrap{overflow:auto}table{min-width:640px}#jump{display:none}footer{padding:0 .6rem;gap:.6rem}.signature{align-items:start;flex-direction:column}#toast{width:90%}.sides .section{margin-left:0}.sides{gap:1rem}.big .trigger{max-width:100%}}
+
+#panel{padding:2rem 2.6rem}
+#panel .toggle{display:flex;background:#f0f3f8;padding:4px;border-radius:7px;gap:4px;margin-bottom:1rem}
+.toggle button{flex:1;border-radius:5px;height:4rem;color:#536380;background:none;font-weight:500;font-size:1.6rem;white-space:nowrap}
+.toggle button[aria-pressed=true]{color:#fff;background:var(--purple)}
+#inline{text-align:left}
+#inline .row{justify-content:space-between;margin-top:1rem}
+#inline .pad{margin-top:5px}
+#inline small{font-size:1.45rem;color:#69778e}
+#inline .choice{align-items:flex-start;margin-top:1.6rem;font-size:1.65rem}
+#inline .choice input{margin-top:2px}
+#panel .link{margin:.6rem 0}
+#panel #notice{color:#bb3636}
+#panel #qrView img{width:min(100%,25rem);margin:1rem auto}
+#panel #meta{display:flex;align-items:center;justify-content:space-between;color:#59677c;font-size:1.5rem}
+#panel #timer{color:#384961}
+#viewer{max-height:96dvh}
+@media(min-width:901px){#preview{min-height:0;height:min(calc(96dvh - 11rem),780px)}}
+@media(min-width:901px) and (max-height:720px){dialog .top{padding:1.4rem 3rem}.top h2{font-size:2.8rem}#preview{height:calc(94dvh - 7rem)}}
+@media(min-width:901px){.mobile #phone{max-width:1240px}.mobile #screen{display:grid;grid-template-columns:1fr 400px;gap:20px;align-items:start}.mobile #screen iframe{display:block;height:calc(100dvh - 175px);min-height:340px;margin-top:15px}.mobile iframe+.readMore{display:none}.mobile #screen>article.center{grid-column:1/-1}.mobile #screen>p{grid-column:1/-1}}
+.pad,.pad canvas{touch-action:none;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html.inking,html.inking body{overscroll-behavior-x:none}
+@media(pointer:coarse){
+ .mobile #phone{padding-inline:max(22px,env(safe-area-inset-left)) max(22px,env(safe-area-inset-right))}
+ .mobile .pad canvas{min-height:155px}
+ #inline .pad{margin-inline:12px}
+}
+#inline .link{padding:4px 0}
+#panel .printNote{margin:1.4rem 0 0;font-size:1.5rem}
 </style></head>
 <body>
 <div id="desk" hidden>
@@ -95,6 +124,7 @@ async function api(op,key,body){
  return r.json()
 }
 const link=(key,label,download=false)=>`<a class="btn outline" href="${endpoint('pdf',key)}" ${download?'download':'target="_blank" rel="noopener"'}>${label}</a>`
+window.addEventListener('hashchange',()=>location.reload())
 if(location.hash) mobile(location.hash.slice(1).split(/[?&/]/)[0])
 else desktop()
 function desktop(){
@@ -183,8 +213,8 @@ function desktop(){
   const text=({signed:'Đã ký',waiting:'Chờ ký',declined:'Đã từ chối',expired:'Mã hết hạn'})[state]||'Chưa ký'
   $('#jump').textContent=text;$('#jump').style.setProperty('--dot',state==='signed'?'#2ac769':'#f6a609')
   $('#sigState').textContent=text+(same&&session.time?' • '+session.time:'')+(session&&!same?' • Nội dung đã thay đổi. Cần tạo bản ký mới.':'')
-  $('#sigGo').textContent=state==='signed'?'Xem PDF đã ký':state==='waiting'?'Hiện mã QR':'Ký xác nhận'
-  $('#sign').textContent=state==='signed'?'Xem bản đã ký':state==='waiting'?'Hiện mã QR':'Lưu & ký'
+  $('#sigGo').textContent=state==='signed'?'Xem PDF đã ký':state==='waiting'?'Tiếp tục ký':'Ký xác nhận'
+  $('#sign').textContent=state==='signed'?'Xem bản đã ký':state==='waiting'?'Tiếp tục ký':'Lưu & ký'
   $('#archive').innerHTML=archive().map(x=>`<p style="margin-top:12px"><a target="_blank" rel="noopener" class="link" href="${endpoint('pdf',x.key)}">HC-01 đã ký · ${x.time}</a></p>`).join('')
  }
  function save(){
@@ -200,45 +230,76 @@ function desktop(){
   if(!dialog.open)dialog.showModal()
   const s=session,done=s.state==='signed',pdf=endpoint('pdf',s.key)
   $('#heading').textContent=done?'Bìa hồ sơ bệnh án đã ký':'Ký xác nhận hồ sơ bệnh án'
-  const hash=s.key+s.state+s.open
+  const hash=s.key+s.state
   if(hash!==last){
-    last=hash
+    last=hash;panel.scrollTop=0
     $('iframe').src=['waiting','signed'].includes(s.state)?pdf+'&v='+s.state+'#zoom=page-width':'about:blank'
     panel.innerHTML=done?`<h3 class="good">Đã nhận chữ ký</h3><p>Nguyễn Văn An<br>${s.time}</p>${link(s.key,'Xem PDF đã ký')}${link(s.key,'Tải PDF',true)}<p>Có thể tải PDF trong 60 phút sau khi ký.</p>`:
-    s.state==='waiting'?`<h3>Quét mã để ký</h3><p>${s.open?'Đã mở trên thiết bị ký':'Chờ người bệnh ký'} · ${s.id}</p><img src="${s.qr}" alt="Mã QR ký HC-01"><b id="timer"></b><p>Dùng camera điện thoại quét mã qua 4G, 5G hoặc Wi-Fi.</p><a class="btn primary" href="${s.url}" target="_blank" rel="noopener">Ký trên máy tính này</a>${link(s.key,'Xem toàn bộ PDF')}<button class="link" id="copy">Sao chép liên kết</button>`:
+    s.state==='waiting'?`<div class="toggle"><button id="direct" aria-pressed="true">Ký trực tiếp</button><button id="scan" aria-pressed="false">Quét mã QR</button></div>
+    <div id="meta"><span>${s.id}</span><b id="timer"></b></div>
+    <div id="inline">${padMarkup()}</div>
+    <div id="qrView" hidden><p id="phoneStatus"></p><img src="${s.qr}" alt="Mã QR ký HC-01"><p>Dùng camera điện thoại quét mã qua 4G, 5G hoặc Wi-Fi.</p>
+    <button class="link" id="copy">Sao chép liên kết</button><button class="btn" id="renew">Tạo mã QR mới</button></div>`:
     '<h3 class="bad">'+(s.state==='declined'?'Người bệnh đã từ chối':'Phiên ký đã hết hạn')+'</h3>'
-    if(!done)panel.insertAdjacentHTML('beforeend','<button class="btn" id="renew">Tạo mã QR mới</button>')
-    panel.insertAdjacentHTML('beforeend','<p>Chỉ dùng nét vẽ thử. Dữ liệu mẫu lưu một ngày.</p><p id="notice" role="status"></p>')
+    if(!done&&s.state!=='waiting')panel.insertAdjacentHTML('beforeend','<button class="btn" id="renew">Tạo mã QR mới</button>')
+    panel.insertAdjacentHTML('beforeend','<p id="notice" role="status"></p><p class="printNote">In bằng biểu tượng máy in trên thanh PDF.</p><p>Dữ liệu thử được lưu một ngày.</p>')
+    if($('#direct')){
+     function mode(qr){
+       $('#inline').hidden=qr;$('#qrView').hidden=!qr
+       $('#direct').setAttribute('aria-pressed',String(!qr))
+       $('#scan').setAttribute('aria-pressed',String(qr))
+     }
+     $('#direct').onclick=()=>mode(false)
+     $('#scan').onclick=()=>mode(true)
+     if(forceQr)mode(true)
+     forceQr=false
+     bindPad(s.key,result=>{
+       if(session!==s)return
+       Object.assign(s,result)
+       record(s);remember()
+       if(dialog.open)show()
+     },$('#notice'),locked=>{
+       busy=locked
+       for(const id of ['#direct','#scan','#renew','#back','#sign'])$(id).disabled=locked
+     })
+    }
     if($('#copy'))$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(s.url);$('#notice').textContent='Đã sao chép'}catch{$('#notice').textContent=s.url}}
     if($('#renew'))$('#renew').onclick=()=>start(true)
   }
+  if($('#phoneStatus'))$('#phoneStatus').textContent=s.open?'Đã mở trên thiết bị ký':'Chờ người bệnh ký'
   if($('#timer'))$('#timer').textContent='Còn '+Math.floor(s.left/60)+':'+String(s.left%60).padStart(2,'0')
+ }
+ function record(s){
+   const rows=archive().filter(x=>x.key!==s.key)
+   rows.unshift({key:s.key,time:s.time,until:s.until})
+   sessionStorage.setItem('hc01-files',JSON.stringify(rows))
  }
  async function poll(){
   if(!session||busy||polling||session.state!=='waiting')return
   const s=session;polling=true
   try{
    const data=await api('state',s.key)
-   if(s!==session)return
+   if(s!==session||s.state!=='waiting'||busy)return
    Object.assign(s,data)
    if(s.state==='signed'){
-    const rows=archive().filter(x=>x.key!==s.key)
-    rows.unshift({key:s.key,time:s.time,until:s.until});sessionStorage.setItem('hc01-files',JSON.stringify(rows))
+    record(s)
     if(!dialog.open)toast('Đã nhận chữ ký trên bản HC-01 đã lưu')
    }
-   if(s.state==='expired'&&!s.open&&dialog.open){await start(true);return}
+   if(s.state==='expired'&&!s.open&&dialog.open&&$('#inline')?.hidden){await start(true);return}
    if(s.state!=='waiting'||s.open!==active){active=s.open;remember()}
    if(dialog.open)show()
   }catch(e){if(/hết hạn|mã mới/.test(e.message)){s.state='expired';remember();if(dialog.open)show()}else if(dialog.open&&$('#notice'))$('#notice').textContent='Mất kết nối. Đang thử lại…'}
   finally{polling=false}
  }
+ let forceQr=false
  async function start(force=false){
   if(busy||!save())return
+  forceQr=force
   const data=saved.data,ver=JSON.stringify(data)
   if(!force&&session?.version===ver&&((session.state==='signed'&&session.until>Date.now())||(session.state==='waiting'&&Date.now()<session.start+600000))){show();poll();return}
   busy=true;$('#sign').disabled=true
   if(!dialog.open)dialog.showModal()
-  $('#heading').textContent='Ký xác nhận hồ sơ bệnh án';panel.innerHTML='<p>Đang tạo bản PDF và mã QR…</p>';$('iframe').src='about:blank';last=''
+  $('#heading').textContent='Ký xác nhận hồ sơ bệnh án';panel.innerHTML='<p>Đang mở bản PDF…</p>';$('iframe').src='about:blank';last=''
   try{
     const r=await api('new','',{hc:data,previous:session?.key})
     if(!r.id.startsWith('HC01-'))throw Error('Máy chủ chưa hỗ trợ HC-01.')
@@ -247,21 +308,62 @@ function desktop(){
   finally{busy=false;$('#sign').disabled=false}
  }
  $('#sign').onclick=$('#sigGo').onclick=()=>start()
- $('#print').onclick=async()=>{
-   if(!save())return
-   const tab=window.open('about:blank','_blank')
-   if(!tab){toast('Cho phép mở tab PDF để in');return}
-   tab.opener=null;tab.document.body.textContent='Đang tạo bản in…'
-   try{
-    const s=session?.version===fingerprint()&&session.state==='signed'&&session.until>Date.now()?session:await api('new','',{hc:saved.data})
-    tab.location.replace(endpoint('pdf',s.key))
-   }catch(e){tab.close();toast(e.message)}
- }
+ $('#print').onclick=()=>start()
+ dialog.oncancel=e=>{if(busy)e.preventDefault()}
  $('#back').onclick=()=>dialog.close()
  function closePage(){$('#desk').hidden=true;$('#closed').hidden=false;$('#exit').close()}
  for(const b of document.querySelectorAll('[data-exit]'))b.onclick=()=>fingerprint()===version||fingerprint()===JSON.stringify(saved.data)?closePage():$('#exit').showModal()
  $('#discard').onclick=closePage;$('#stay').onclick=()=>$('#exit').close();$('#reopen').onclick=()=>{$('#closed').hidden=true;$('#desk').hidden=false;renderSaved()}
  renderSaved();version=fingerprint();poll();setInterval(()=>{if(!document.hidden)poll()},3000)
+}
+function padMarkup(){return `<div class="row"><b>Chữ ký người bệnh</b><button id="clear" class="link">Xóa ký lại</button></div>
+  <div class="pad"><canvas width="900" height="400" aria-label="Vùng ký thử"></canvas><span>Vẽ nét thử tại đây</span></div>
+  <small>Chỉ dùng nét thử, không dùng chữ ký thật.</small>
+  <label class="choice"><input id="agree" type="checkbox">Tôi đã xem và xác nhận thông tin trên bìa hồ sơ này.</label>
+  <button class="btn primary" id="submit" disabled>Xác nhận và ký</button>
+`}
+function bindPad(key,render,err,lock=()=>{}){
+  const c=$('canvas'),ctx=c.getContext('2d'),sendBtn=$('#submit'),agree=$('#agree')
+  let strokes=[],pointer=null,sending=false
+  const pad=c.parentElement
+  // Cancel the browser's gesture only when the contact started on this pad.
+  const stopGesture=e=>{
+    if(e.cancelable)e.preventDefault()
+    if(e.type==='touchstart')document.documentElement.classList.add('inking')
+  }
+  const release=()=>document.documentElement.classList.remove('inking')
+  for(const type of ['touchstart','touchmove','contextmenu','selectstart','dragstart'])
+    pad.addEventListener(type,stopGesture,{passive:false})
+  for(const type of ['touchend','touchcancel'])pad.addEventListener(type,release)
+  window.addEventListener('pagehide',release,{once:true})
+  function refresh(){
+   sendBtn.disabled=sending||!agree.checked||!strokes.some(l=>l.length>1)
+   $('.pad span').hidden=strokes.length>0
+   $('#clear').disabled=sending;agree.disabled=sending;lock(sending)
+  }
+  function point(e){
+   const r=c.getBoundingClientRect()
+   return [Math.max(0,Math.min(900,Math.round((e.clientX-r.left)*900/r.width))),Math.max(0,Math.min(400,Math.round((e.clientY-r.top)*400/r.height)))]
+  }
+  ctx.lineWidth=6;ctx.lineCap='round';ctx.strokeStyle='#183f99'
+  c.onpointerdown=e=>{if(pointer!==null||sending||e.button!==0)return;e.preventDefault();pointer=e.pointerId;c.setPointerCapture(pointer);strokes.push([point(e)]);refresh()}
+  c.onpointermove=e=>{
+   if(pointer!==e.pointerId)return
+   const l=strokes.at(-1),p=point(e),prev=l.at(-1)
+   if(Math.hypot(p[0]-prev[0],p[1]-prev[1])<2)return
+   ctx.beginPath();ctx.moveTo(...prev);ctx.lineTo(...p);ctx.stroke();l.push(p);refresh()
+  }
+  c.onlostpointercapture=c.onpointercancel=c.onpointerup=e=>{if(pointer===e.pointerId){release();pointer=null;strokes=strokes.filter(l=>l.length>1);refresh()}}
+  $('#clear').onclick=()=>{pointer=null;strokes=[];ctx.clearRect(0,0,900,400);refresh()}
+  agree.onchange=refresh
+  async function send(action){
+   if(sending)return
+   sending=true;refresh();err.textContent=''
+   try{const result=await api(action,key,action==='sign'?{lines:strokes.filter(l=>l.length>1),agree:agree.checked}:{});lock(false);render(result)}
+   catch(e){sending=false;refresh();err.textContent=e.message}
+  }
+  sendBtn.onclick=()=>send('sign')
+  if($('#decline'))$('#decline').onclick=()=>{if(confirm('Từ chối ký phiếu này?'))send('decline')}
 }
 function mobile(key){
  document.body.className='mobile';$('#phone').hidden=false
@@ -271,44 +373,10 @@ function mobile(key){
     box.innerHTML=s.state==='signed'?`<article class="center"><h2 class="good">Đã ký thành công</h2><p>HC-01. Bìa hồ sơ bệnh án<br>${s.time}</p>${link(key,'Xem PDF đã ký')}${link(key,'Tải PDF',true)}<p style="margin-top:14px">Bạn có thể tải trong 60 phút sau khi ký.</p></article>`:'<article>Phiên đã đóng hoặc người bệnh đã từ chối ký.</article>'
     return
   }
-  box.innerHTML=`<article><small>${s.clinic} · ${s.id}</small><h2>HC-01. Bìa hồ sơ bệnh án</h2><p>Nguyễn Văn An · 12/04/1992</p>${link(key,'Xem toàn bộ PDF')}<p style="margin-top:10px">Đọc PDF rồi quay lại đây để ký.</p></article>
-  <article><div class="row"><b>Chữ ký người bệnh</b><button id="clear" class="link">Xóa ký lại</button></div>
-  <div class="pad"><canvas width="900" height="400" aria-label="Vùng ký thử"></canvas><span>Vẽ nét thử tại đây</span></div>
-  <small>Chỉ dùng nét thử, không dùng chữ ký thật.</small>
-  <label class="choice"><input id="agree" type="checkbox">Tôi đã xem và xác nhận thông tin trên bìa hồ sơ này.</label>
-  <button class="btn primary" id="submit" disabled>Xác nhận và ký</button>
-  <button class="link reject" id="decline">Từ chối ký</button></article>
+  box.innerHTML=`<article><small>${s.clinic} · ${s.id}</small><h2>HC-01. Bìa hồ sơ bệnh án</h2><p>Nguyễn Văn An · 12/04/1992</p>${matchMedia("(min-width:901px)").matches?`<iframe title="Bản PDF HC-01" src="${endpoint('pdf',key)}#zoom=page-width"></iframe>`:''}<div class="readMore">${link(key,'Xem toàn bộ PDF')}<p style="margin-top:10px">Đọc PDF rồi quay lại đây để ký.</p></div></article>
+  <article>${padMarkup()}  <button class="link reject" id="decline">Từ chối ký</button></article>
   <p class="center">Bản thử nghiệm, không phải phiếu đồng ý điều trị.</p>`
-  const c=$('canvas'),ctx=c.getContext('2d'),sendBtn=$('#submit'),agree=$('#agree')
-  let strokes=[],pointer=null,sending=false
-  function refresh(){
-   sendBtn.disabled=sending||!agree.checked||!strokes.some(l=>l.length>1)
-   $('.pad span').hidden=strokes.length>0
-   $('#decline').disabled=$('#clear').disabled=sending
-  }
-  function point(e){
-   const r=c.getBoundingClientRect()
-   return [Math.max(0,Math.min(900,Math.round((e.clientX-r.left)*900/r.width))),Math.max(0,Math.min(400,Math.round((e.clientY-r.top)*400/r.height)))]
-  }
-  ctx.lineWidth=6;ctx.lineCap='round';ctx.strokeStyle='#183f99'
-  c.onpointerdown=e=>{if(pointer!==null||sending)return;pointer=e.pointerId;c.setPointerCapture(pointer);strokes.push([point(e)]);refresh()}
-  c.onpointermove=e=>{
-   if(pointer!==e.pointerId)return
-   const l=strokes.at(-1),p=point(e),prev=l.at(-1)
-   if(Math.hypot(p[0]-prev[0],p[1]-prev[1])<2)return
-   ctx.beginPath();ctx.moveTo(...prev);ctx.lineTo(...p);ctx.stroke();l.push(p);refresh()
-  }
-  c.onlostpointercapture=c.onpointercancel=c.onpointerup=e=>{if(pointer===e.pointerId){pointer=null;strokes=strokes.filter(l=>l.length>1);refresh()}}
-  $('#clear').onclick=()=>{pointer=null;strokes=[];ctx.clearRect(0,0,900,400);refresh()}
-  agree.onchange=refresh
-  async function send(action){
-   if(sending)return
-   sending=true;refresh();err.textContent=''
-   try{render(await api(action,key,action==='sign'?{lines:strokes.filter(l=>l.length>1),agree:agree.checked}:{}))}
-   catch(e){sending=false;refresh();err.textContent=e.message}
-  }
-  sendBtn.onclick=()=>send('sign')
-  $('#decline').onclick=()=>{if(confirm('Từ chối ký phiếu này?'))send('decline')}
+  bindPad(key,render,err)
  }
  api('open',key,{}).then(s=>{if(!s.id.startsWith('HC01-'))throw Error('Không đúng mã HC-01.');render(s)}).catch(e=>{box.textContent='';err.textContent=e.message})
 }
