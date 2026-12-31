@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisere · Demo ký số bệnh án</title>
+<link rel="stylesheet" href="font.css">
+<script defer src="icons.js"></script>
+<style>
+*{box-sizing:border-box}html{font-size:8px}@media(min-width:1600px){html{font-size:9px}}@media(min-width:1920px){html{font-size:10px}}
+body{margin:0;background:#f0f3f8;color:#222d41;font:1.6rem/1.5 Roboto,sans-serif}
+header{background:white;border-bottom:1px solid #dce2ed}
+nav,main{max-width:146rem;margin:auto;padding:0 4rem}
+nav,a,.line,section>div{display:flex;align-items:center;gap:1.6rem}
+nav{height:6.4rem}nav b{letter-spacing:.3rem;font-size:2.2rem}nav span{margin-left:auto;background:#e7f9ff;color:#057890;padding:.4rem 1.4rem;border-radius:2rem}
+svg{color:#08c4e3;width:2.6rem;height:2.6rem;flex:none}h1{font-size:3.2rem;margin:0}p{color:#576681;margin:.6rem 0}
+.line{margin:4rem 0 3rem;justify-content:space-between;flex-wrap:wrap}
+a{text-decoration:none;color:inherit;border-radius:.6rem}
+.btn{background:#08c4e3;color:white;font-weight:500;height:4.8rem;padding:0 2rem}.btn:hover{background:#00adca}.btn svg{color:white}
+article{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+article a{background:white;align-items:flex-start;padding:2.6rem;border:1px solid transparent;box-shadow:0 .4rem 1.6rem #23407006}
+article a:hover,article a:focus-visible{border-color:#08c4e3;box-shadow:0 .4rem 2rem #23407013}
+article svg{background:#e4faff;width:5rem;height:5rem;padding:1.2rem;border-radius:1rem}
+small{color:#6658f3;font-size:1.4rem;font-weight:500}
+h2{font-size:2rem;margin:.4rem 0}
+section{margin:2.4rem 0;padding:2rem 2.6rem;background:white;border-radius:.6rem}
+section>div{flex-wrap:wrap;gap:1rem 3rem}section a{color:#584ada;min-height:4.8rem}section a:hover{text-decoration:underline}
+@media(max-width:980px){article{grid-template-columns:1fr 1fr}}@media(max-width:620px){article{grid-template-columns:1fr}nav,main{padding:0 2rem}.line{margin:2rem 0}nav span{font-size:1.4rem}}
+</style>
+<header><nav><i data-lucide="waypoints"></i><b>WISERE</b><span>VNPT SmartCA · Mô phỏng</span></nav></header>
+<main>
+<div class="line"><div><h1>Ký số bệnh án điện tử</h1><p>Chỉ dùng dữ liệu mẫu. Không nhập CCCD, thông tin kết nối hoặc chữ ký thật.</p></div>
+<a class="btn" href="smartca.html?demo=versions#record">Mở tab Bệnh án <i data-lucide="arrow-right"></i></a></div>
+<article></article>
+<section><h2>Tình huống ký</h2><div>
+<a href="smartca.html?demo=versions#bv16">BV16 · Hết hạn ký</a>
+<a href="smartca.html?demo=versions#td01">TD01 · Lịch sử từng diễn biến</a>
+<a href="smartca.html?demo=report&amp;case=signed#report">BV16 · Đã ký đủ sau khi gửi lại</a>
+<a href="smartca.html?demo=pt04&amp;case=partial#pt04">PT-04 · Đã ký một phần</a>
+<a href="smartca.html?demo=pt04&amp;case=signed#pt04">PT-04 · Đã ký đủ</a>
+</div></section>
+</main>
+<script>
+const items=[
+['building-2','Cấu hình chi nhánh','Chọn đại diện và liên kết SmartCA.','link#branch'],
+['shield-check','Chứng thư nhân viên','Đối chiếu CCCD và liên kết chứng thư.','link#staff'],
+['signature','Hình ảnh chữ ký','Tải ảnh lên hoặc vẽ chữ ký mẫu.','signature#staff'],
+['clipboard-list','BV16 · Bệnh án ngoại trú','Gửi ký cho bác sĩ và đại diện chi nhánh theo từng đợt khám.','bv16#bv16'],
+['activity','TD01 · Phiếu theo dõi điều trị','Chọn diễn biến và theo dõi từng bác sĩ ký.','td01#td01'],
+['chart-no-axes-combined','Báo cáo ký số bệnh án','Lọc hồ sơ, nhắc ký và gửi lại yêu cầu.','report#report'],
+['qr-code','HC-06 · Giấy cam kết','Khách hàng ký qua QR trước, bác sĩ ký số sau.','hc06&form=01BV2#hc06'],
+['file-pen-line','PT-012 · Phiếu phẫu thuật / thủ thuật','Bác sĩ ký theo từng ca và xem PDF đã ký.','pt012#pt012'],
+['list-checks','PT-04 · Bảng kiểm an toàn phẫu thuật','Gửi ký một lần cho cả ê-kíp và xem tiến độ từng người.','pt04#pt04']]
+document.querySelector('article').innerHTML=items.map(([icon,title,hint,route],i)=>'<a href="smartca.html?demo='+route+'"><i data-lucide="'+icon+'"></i><div><small>FS-00'+(i+1)+'</small><h2>'+title+'</h2><p>'+hint+'</p></div></a>').join('')
+addEventListener('DOMContentLoaded',()=>lucide.createIcons())
+</script>
+</html>
